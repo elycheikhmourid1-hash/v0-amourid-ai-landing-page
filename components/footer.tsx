@@ -20,6 +20,9 @@ export function Footer() {
             <a href="#services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Services
             </a>
+            <a href="/shop-assistant" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Shop Assistant
+            </a>
             <a href="/privacy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Privacy
             </a>

@@ -7,7 +7,7 @@ import { ROBOTICS_2D_URL, ROBOTICS_3D_URL } from "@/components/robotics-ops"
 export const metadata: Metadata = {
   title: "Products | AICore Digital",
   description:
-    "AICore Digital is a software product company. Robotics Ops, Mawid, Marchés Monitor, Tadqiq, and Smart Contact. The system flags and drafts; a human always decides, with an audit log.",
+    "AICore Digital is a software product company. Shop Assistant, Robotics Ops, Mawid, Marchés Monitor, Tadqiq, and Smart Contact. The system flags and drafts; a human always decides, with an audit log.",
 }
 
 type ProductStatus = "Demo" | "Early stage"
@@ -26,6 +26,13 @@ type Product = {
 }
 
 const products: Product[] = [
+  {
+    name: "AICore Shop Assistant",
+    description:
+      "WhatsApp assistant for convenience stores and phone shops: stock, prices, hours, deals, and pickup orders the owner approves.",
+    status: "Demo",
+    links: [{ href: "/shop-assistant", label: "Try the demo" }],
+  },
   {
     name: "AICore Robotics Ops",
     description: "Human-supervised robot operations console for telecom and satellite stations.",
