@@ -1,8 +1,8 @@
 "use client"
 
-import { useRef, useState, useEffect } from "react"
 import { motion } from "motion/react"
-import { Volume2, VolumeX, Play, Pause, Sparkles, ShieldCheck, Clock, Layers } from "lucide-react"
+import { Sparkles, ShieldCheck, Clock, Layers } from "lucide-react"
+import { Logo } from "@/components/logo"
 
 const HIGHLIGHTS = [
   { icon: Layers, label: "Founder-led Virginia LLC — not an anonymous template shop" },
@@ -11,40 +11,6 @@ const HIGHLIGHTS = [
 ]
 
 export function FounderMessage() {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [muted, setMuted] = useState(true)
-  const [playing, setPlaying] = useState(true)
-
-  useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    v.muted = muted
-  }, [muted])
-
-  function toggleAudio() {
-    const v = videoRef.current
-    if (!v) return
-    const next = !muted
-    setMuted(next)
-    v.muted = next
-    if (!next && v.paused) {
-      v.play().catch(() => {})
-      setPlaying(true)
-    }
-  }
-
-  function togglePlay() {
-    const v = videoRef.current
-    if (!v) return
-    if (v.paused) {
-      v.play().catch(() => {})
-      setPlaying(true)
-    } else {
-      v.pause()
-      setPlaying(false)
-    }
-  }
-
   return (
     <section id="founder" className="relative overflow-hidden px-6 py-24 md:py-32">
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-60">
@@ -60,46 +26,13 @@ export function FounderMessage() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="glow-ring relative order-1 lg:order-none"
         >
-          <div className="glass-strong gradient-border relative overflow-hidden rounded-2xl p-2 shadow-[0_20px_70px_-20px_rgba(168,85,247,0.45)]">
-            <div className="relative overflow-hidden rounded-xl">
-              <video
-                ref={videoRef}
-                src="/founder-message.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="mx-auto block max-h-[600px] w-full rounded-xl object-contain"
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
-                  Founder
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={togglePlay}
-                    aria-label={playing ? "Pause video" : "Play video"}
-                    className="tactile inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25"
-                  >
-                    {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                  </button>
-                  <button
-                    onClick={toggleAudio}
-                    aria-label={muted ? "Unmute video" : "Mute video"}
-                    aria-pressed={!muted}
-                    className="tactile inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25"
-                  >
-                    {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                  </button>
-                </div>
-              </div>
+          <div className="glass-strong gradient-border relative flex min-h-[280px] items-center justify-center overflow-hidden rounded-2xl p-8 shadow-[0_20px_70px_-20px_rgba(168,85,247,0.45)] md:min-h-[420px] md:p-14">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(168,85,247,0.28),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(34,211,238,0.16),transparent_50%)]" />
+            <div className="relative md:hidden">
+              <Logo size="lg" />
+            </div>
+            <div className="relative hidden md:block">
+              <Logo size="xl" />
             </div>
           </div>
         </motion.div>

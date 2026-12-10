@@ -1,10 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 type Flag = { code: string; severity: string; detail: string }
 type Row = { id: string; title: string; flags: Flag[] }
+type Status = { configured?: boolean; region?: string; agent?: string }
 
 export function RelevanceBridge({
   rows,
@@ -13,7 +15,7 @@ export function RelevanceBridge({
   rows: Row[]
   decisions: Record<string, string>
 }) {
-  const [status, setStatus] = useState<{ configured?: boolean; key?: string; agent?: string; region?: string }>({})
+  const [status, setStatus] = useState<Status | null>(null)
   const [log, setLog] = useState("")
   const [busy, setBusy] = useState(false)
   const escalated = rows.filter((r) => decisions[r.id] === "escalate")
@@ -21,8 +23,8 @@ export function RelevanceBridge({
   useEffect(() => {
     fetch("/api/relevance/status")
       .then((r) => r.json())
-      .then(setStatus)
-      .catch(() => setStatus({}))
+      .then((body: Status) => setStatus(body))
+      .catch(() => setStatus({ configured: false }))
   }, [])
 
   async function send(row: Row) {
@@ -43,13 +45,25 @@ export function RelevanceBridge({
     setBusy(false)
   }
 
+  if (!status?.configured) {
+    return (
+      <section className="space-y-3 rounded-xl border border-border p-5">
+        <p className="text-lg font-medium text-foreground">Coming soon</p>
+        <p className="text-sm text-muted-foreground">
+          This part of the instruction desk is not available yet.
+        </p>
+        <Button asChild className="rounded-full">
+          <Link href="/contact">Contact</Link>
+        </Button>
+      </section>
+    )
+  }
+
   return (
     <section className="rounded-xl border border-border p-5 space-y-3">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Relevance AI</p>
       <p className="text-sm text-muted-foreground">
-        {status.configured
-          ? `Connected · region ${status.region} · agent ${status.agent}`
-          : "Not connected. Add RELEVANCE_API_KEY and RELEVANCE_AGENT_ID on Vercel."}
+        {`Connected · region ${status.region} · agent ${status.agent}`}
       </p>
       <p className="text-xs text-muted-foreground">The agent is called only after escalate. It drafts; it does not decide.</p>
       <div className="flex flex-wrap gap-2">

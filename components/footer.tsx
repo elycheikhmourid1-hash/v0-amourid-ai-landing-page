@@ -12,12 +12,14 @@ export function Footer() {
                 AICore Digital LLC
               </span>
             </div>
-            <p className="text-xs text-muted-foreground">Richmond, Virginia, United States</p>
+            <p className="text-center text-xs text-muted-foreground md:text-left">
+              2927 Williamsburg Road, Henrico, VA 23231
+            </p>
             <p className="text-xs text-muted-foreground">Founder-led · Ely Cheikh Mourid</p>
           </div>
 
           <nav className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <a href="/#services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Services
             </a>
             <a href="/privacy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
@@ -26,7 +28,7 @@ export function Footer() {
             <a href="/terms" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Terms
             </a>
-            <a href="#contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <a href="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Contact
             </a>
           </nav>
@@ -37,6 +39,14 @@ export function Footer() {
             </a>
             <a className="text-sm text-muted-foreground hover:text-foreground" href="tel:+18044853384">
               +1 (804) 485-3384
+            </a>
+            <a
+              className="text-sm text-muted-foreground hover:text-foreground"
+              href="https://www.linkedin.com/in/ely-cheikh-mourid-7150b12b2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
             </a>
           </div>
         </div>

@@ -70,6 +70,19 @@ export function SmartContact() {
         <p className="mt-1 text-start text-sm text-muted-foreground">
           {t("contact.smart.reply")}
         </p>
+        <address className="mt-6 space-y-2 text-start text-sm not-italic text-muted-foreground">
+          <p>2927 Williamsburg Road, Henrico, VA 23231</p>
+          <p>
+            <a
+              href="https://www.linkedin.com/in/ely-cheikh-mourid-7150b12b2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              LinkedIn
+            </a>
+          </p>
+        </address>
 
         {result ? (
           <div className="mt-10 rounded-2xl border border-border bg-card p-8 text-start">

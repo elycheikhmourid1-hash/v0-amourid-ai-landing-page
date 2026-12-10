@@ -4,6 +4,7 @@ import { LoginForm } from "@/components/admin/login-form"
 
 export const metadata = {
   title: "Admin Login | AICore Digital",
+  description: "Sign in to the AICore Digital leads dashboard.",
   robots: { index: false, follow: false },
 }
 
