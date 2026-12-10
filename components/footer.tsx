@@ -1,4 +1,19 @@
+"use client"
+
+import { useLanguage } from "@/lib/i18n"
+import { COMPANY, navCopy, pickLocale } from "@/lib/copy/site"
+
+const legal = {
+  en: { privacy: "Privacy", terms: "Terms" },
+  ar: { privacy: "الخصوصية", terms: "الشروط" },
+  fr: { privacy: "Confidentialité", terms: "Conditions" },
+}
+
 export function Footer() {
+  const { locale } = useLanguage()
+  const nav = pickLocale(locale, navCopy)
+  const words = legal[locale === "ar" || locale === "fr" ? locale : "en"]
+
   return (
     <footer className="border-t border-border bg-secondary px-6 py-12" aria-label="Site footer">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
@@ -8,50 +23,46 @@ export function Footer() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
                 <span className="text-xs font-bold text-primary-foreground">A</span>
               </div>
-              <span className="text-sm font-bold tracking-tight text-foreground font-mono uppercase">
-                AICore Digital LLC
+              <span className="font-mono text-sm font-bold uppercase tracking-tight text-foreground">
+                {COMPANY.legalName}
               </span>
             </div>
-            <p className="text-center text-xs text-muted-foreground md:text-left">
-              2927 Williamsburg Road, Henrico, VA 23231
+            <p className="text-center text-xs text-muted-foreground md:text-start">
+              {COMPANY.addressLines.join(", ")}
             </p>
-            <p className="text-xs text-muted-foreground">Founder-led · Ely Cheikh Mourid</p>
+            <p className="text-xs text-muted-foreground">
+              {COMPANY.founderRole} · {COMPANY.founder}
+            </p>
           </div>
 
-          <nav className="flex flex-wrap items-center justify-center gap-6">
-            <a href="/#services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Services
-            </a>
+          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {nav.links.map((link) => (
+              <a key={link.href} href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                {link.label}
+              </a>
+            ))}
             <a href="/privacy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Privacy
+              {words.privacy}
             </a>
             <a href="/terms" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Terms
-            </a>
-            <a href="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Contact
+              {words.terms}
             </a>
           </nav>
 
           <div className="flex flex-col items-center gap-1 md:items-end">
-            <a className="text-sm text-muted-foreground hover:text-foreground" href="mailto:elycheikh@aicoredigital.com">
-              elycheikh@aicoredigital.com
+            <a className="text-sm text-muted-foreground hover:text-foreground" href={`mailto:${COMPANY.email}`}>
+              {COMPANY.email}
             </a>
-            <a className="text-sm text-muted-foreground hover:text-foreground" href="tel:+18044853384">
-              +1 (804) 485-3384
+            <a className="text-sm text-muted-foreground hover:text-foreground" href={`tel:${COMPANY.phoneTel}`}>
+              {COMPANY.phoneDisplay}
             </a>
-            <a
-              className="text-sm text-muted-foreground hover:text-foreground"
-              href="https://www.linkedin.com/in/ely-cheikh-mourid-7150b12b2"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="text-sm text-muted-foreground hover:text-foreground" href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
           </div>
         </div>
         <p className="text-center text-xs text-muted-foreground/70">
-          © 2026 AICore Digital LLC. All rights reserved. We do not sell personal information.
+          © 2026 {COMPANY.legalName}. All rights reserved. We do not sell personal information.
         </p>
       </div>
     </footer>

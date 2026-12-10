@@ -26,12 +26,12 @@ const en = {
   "hero.title4": "Them.",
   "hero.mainHeading": "See an autonomous AI agent think and act",
   "hero.subtitle": "We build AI-powered sales systems that find your ideal clients, send personalized outreach, and book qualified meetings into your calendar — automatically.",
-  "hero.cta.primary": "Get Your Free Pipeline Audit",
+  "hero.cta.primary": "Request a quote",
   "hero.cta.secondary": "See How It Works",
   "hero.location": "Based in Richmond, Virginia - Serving B2B companies across the state",
   
   // CTA
-  "cta.freeConsultation": "Free Consultation",
+  "cta.freeConsultation": "Request a quote",
   "cta.getStarted": "Get Started",
   "cta.learnMore": "Learn More",
   "cta.submit": "Submit",
@@ -74,7 +74,7 @@ const en = {
   // Contact
   "contact.title": "Start Your",
   "contact.titleHighlight": "AI Journey",
-  "contact.subtitle": "Tell us about your business challenges. We'll design a custom AI automation roadmap—free of charge.",
+  "contact.subtitle": "Tell us about the work. We reply with a written scope and a timeline.",
   "contact.form.firstName": "First Name",
   "contact.form.lastName": "Last Name",
   "contact.form.email": "Email",
@@ -209,7 +209,7 @@ const en = {
   "services.title": "Our",
   "services.titleHighlight": "Services",
   "services.subtitle": "We deliver end-to-end AI automation solutions that transform how businesses operate. From intelligent workflows to custom AI agents, we build systems that work 24/7.",
-  "services.cta": "Book a Free Strategy Call",
+  "services.cta": "Request a quote",
   "services.backToHome": "Back to Home",
   
   "services.workflow.title": "AI Workflow Automation",
@@ -290,11 +290,11 @@ const ar: Record<TranslationKey, string> = {
   "hero.title2": "ديجيتال",
   "hero.mainHeading": "شاهد عميل الذكاء الاصطناعي المستقل يفكر ويتصرف لحظياً",
   "hero.subtitle": "قم بتشغيل العرض التجريبي الحي وشاهد العميل يحلل، ويستدعي الأدوات، ويستعلم عن البيانات، وينفذ أتمتة حقيقية — تماماً كما تعمل عملاؤنا في الإنتاج الحقيقي.",
-  "hero.cta.primary": "استشارة مجانية",
+  "hero.cta.primary": "اطلب عرض سعر",
   "hero.cta.secondary": "استكشف الحلول",
   
   // CTA
-  "cta.freeConsultation": "استشارة مجانية",
+  "cta.freeConsultation": "اطلب عرض سعر",
   "cta.getStarted": "ابدأ الآن",
   "cta.learnMore": "اعرف المزيد",
   "cta.submit": "إرسال",
@@ -337,7 +337,7 @@ const ar: Record<TranslationKey, string> = {
   // Contact
   "contact.title": "ابدأ رحلتك",
   "contact.titleHighlight": "مع الذكاء الاصطناعي",
-  "contact.subtitle": "أخبرنا عن تحديات عملك. سنصمم خارطة طريق مخصصة لأتمتة الذكاء الاصطناعي—مجاناً.",
+  "contact.subtitle": "صف العمل. نرد بنطاق مكتوب ومدة.",
   "contact.form.firstName": "الاسم الأول",
   "contact.form.lastName": "اسم العائلة",
   "contact.form.email": "البريد الإلكتروني",
@@ -472,7 +472,7 @@ const ar: Record<TranslationKey, string> = {
   "services.title": "خدماتنا",
   "services.titleHighlight": "المتكاملة",
   "services.subtitle": "نقدم حلول أتمتة الذكاء الاصطناعي الشاملة التي تحول طريقة عمل الشركات. من سير العمل الذكي إلى وكلاء الذكاء الاصطناعي المخصصين، نبني أنظمة تعمل على مدار الساعة.",
-  "services.cta": "احجز مكالمة استراتيجية مجانية",
+  "services.cta": "اطلب عرض سعر",
   "services.backToHome": "العودة للرئيسية",
   
   "services.workflow.title": "أتمتة سير العمل بالذكاء الاصطناعي",
@@ -553,11 +553,11 @@ const fr: Record<TranslationKey, string> = {
   "hero.title2": "Digital",
   "hero.mainHeading": "Découvrez un agent IA autonome penser et agir",
   "hero.subtitle": "Déclenchez une démo en direct et regardez l'agent raisonner, appeler des outils, interroger des données et finaliser une automatisation réelle — exactement comme fonctionnent nos agents de production.",
-  "hero.cta.primary": "Consultation Gratuite",
+  "hero.cta.primary": "Demander un devis",
   "hero.cta.secondary": "Explorer les Solutions",
   
   // CTA
-  "cta.freeConsultation": "Consultation Gratuite",
+  "cta.freeConsultation": "Demander un devis",
   "cta.getStarted": "Commencer",
   "cta.learnMore": "En Savoir Plus",
   "cta.submit": "Soumettre",
@@ -600,7 +600,7 @@ const fr: Record<TranslationKey, string> = {
   // Contact
   "contact.title": "Commencez Votre",
   "contact.titleHighlight": "Parcours IA",
-  "contact.subtitle": "Parlez-nous de vos défis commerciaux. Nous concevrons une feuille de route personnalisée d'automatisation IA—gratuitement.",
+  "contact.subtitle": "Décrivez le travail. Nous répondons par un périmètre écrit et un délai.",
   "contact.form.firstName": "Prénom",
   "contact.form.lastName": "Nom",
   "contact.form.email": "Email",
@@ -735,7 +735,7 @@ const fr: Record<TranslationKey, string> = {
   "services.title": "Nos",
   "services.titleHighlight": "Services",
   "services.subtitle": "Nous fournissons des solutions d'automatisation IA complètes qui transforment le fonctionnement des entreprises. Des workflows intelligents aux agents IA personnalisés, nous construisons des systèmes qui fonctionnent 24h/24.",
-  "services.cta": "Réserver un Appel Stratégique Gratuit",
+  "services.cta": "Demander un devis",
   "services.backToHome": "Retour à l'Accueil",
   
   "services.workflow.title": "Automatisation de Workflows IA",

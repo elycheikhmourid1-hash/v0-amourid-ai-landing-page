@@ -2,10 +2,22 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion } from "motion/react"
-import { SiGooglesheets, SiN8N, SiOpenai, SiSlack, SiGmail, SiZapier } from "react-icons/si"
-import { FaLinkedin } from "react-icons/fa6"
-import { Sparkles, Bot, Workflow, X } from "lucide-react"
-import type { IconType } from "react-icons"
+import {
+  FileInput,
+  PenLine,
+  LayoutDashboard,
+  UserCheck,
+  ScrollText,
+  ClipboardList,
+  Send,
+  NotebookPen,
+  Bot,
+  Workflow,
+  X,
+  type LucideIcon,
+} from "lucide-react"
+import { useLanguage } from "@/lib/i18n"
+import { pickLocale, workflowCopy } from "@/lib/copy/site"
 import {
   Dialog,
   DialogContent,
@@ -32,53 +44,22 @@ type NodeDef = {
   y: number
   label: string
   color: string
-  Icon?: IconType
-  custom?: "relevance"
+  Icon: LucideIcon
   /** time in the cycle (s) when this node "activates" */
   active: number
   /** modal content for special nodes */
-  modal?: {
-    title: string
-    description: string
-    icon: "bot" | "workflow"
-  }
+  modal?: "review" | "rules"
 }
 
 const NODES: NodeDef[] = [
-  { id: "sheets", x: 70, y: 270, label: "Google Sheets", color: "#22c55e", Icon: SiGooglesheets, active: 0 },
-  { id: "chatgpt", x: 178, y: 96, label: "ChatGPT", color: "#10a37f", Icon: SiOpenai, active: 0.1 },
-  { id: "n8n", x: 340, y: 270, label: "n8n", color: "#ea4b71", Icon: SiN8N, active: 1.0 },
-  { 
-    id: "relevance", 
-    x: 540, 
-    y: 110, 
-    label: "Relevance AI", 
-    color: "#8b7cf6", 
-    custom: "relevance", 
-    active: 2.1,
-    modal: {
-      title: "Autonomous AI Agents",
-      description: "We build and train hyper-customized AI agents that reason, call tools, and execute complex business operations 24/7.",
-      icon: "bot"
-    }
-  },
-  { 
-    id: "zapier", 
-    x: 540, 
-    y: 430, 
-    label: "Zapier", 
-    color: "#ff4f00", 
-    Icon: SiZapier, 
-    active: 2.1,
-    modal: {
-      title: "Smart Workflow Integration",
-      description: "We connect your existing tech stack (CRMs, Sheets, Email) to ensure flawless data flow and eliminate all repetitive manual tasks.",
-      icon: "workflow"
-    }
-  },
-  { id: "slack", x: 705, y: 270, label: "Slack", color: "#36c5f0", Icon: SiSlack, active: 3.25 },
-  { id: "gmail", x: 905, y: 135, label: "Gmail", color: "#ea4335", Icon: SiGmail, active: 4.4 },
-  { id: "linkedin", x: 905, y: 405, label: "LinkedIn", color: "#0a66c2", Icon: FaLinkedin, active: 4.4 },
+  { id: "sheets", x: 70, y: 270, label: "Intake", color: "#22c55e", Icon: FileInput, active: 0 },
+  { id: "chatgpt", x: 178, y: 96, label: "Draft", color: "#10a37f", Icon: PenLine, active: 0.1 },
+  { id: "n8n", x: 340, y: 270, label: "Desk", color: "#ea4b71", Icon: LayoutDashboard, active: 1.0 },
+  { id: "relevance", x: 540, y: 110, label: "Review", color: "#8b7cf6", Icon: UserCheck, active: 2.1, modal: "review" },
+  { id: "zapier", x: 540, y: 430, label: "Rules", color: "#ff4f00", Icon: ScrollText, active: 2.1, modal: "rules" },
+  { id: "slack", x: 705, y: 270, label: "Audit", color: "#36c5f0", Icon: ClipboardList, active: 3.25 },
+  { id: "gmail", x: 905, y: 135, label: "Send", color: "#ea4335", Icon: Send, active: 4.4 },
+  { id: "linkedin", x: 905, y: 405, label: "Briefing", color: "#0a66c2", Icon: NotebookPen, active: 4.4 },
 ]
 
 type EdgeDef = { d: string; color: string; start: number }
@@ -119,10 +100,6 @@ function useStageScale() {
   return { wrapRef, scale }
 }
 
-function RelevanceMark() {
-  return <Sparkles className="h-[26px] w-[26px]" strokeWidth={2.25} />
-}
-
 function scrollToContact() {
   const contactSection = document.getElementById("contact")
   if (contactSection) {
@@ -133,6 +110,8 @@ function scrollToContact() {
 export function WorkflowAnimation() {
   const { wrapRef, scale } = useStageScale()
   const [activeModal, setActiveModal] = useState<NodeDef | null>(null)
+  const { locale } = useLanguage()
+  const text = pickLocale(locale, workflowCopy)
 
   const handleNodeClick = (node: NodeDef) => {
     if (node.modal) {
@@ -216,7 +195,7 @@ export function WorkflowAnimation() {
             onClick={() => handleNodeClick(n)}
             className="absolute flex flex-col items-center cursor-pointer transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl"
             style={{ left: n.x, top: n.y, transform: "translate(-50%, -50%)" }}
-            aria-label={n.modal ? `Learn about ${n.label}` : `${n.label} - Click to request consultation`}
+            aria-label={n.modal ? text.nodes[n.id] : `${text.nodes[n.id]} — ${text.quote}`}
           >
             {/* active glow ring */}
             <motion.span
@@ -244,9 +223,9 @@ export function WorkflowAnimation() {
                 delay: n.active,
               }}
             >
-              {n.custom === "relevance" ? <RelevanceMark /> : n.Icon ? <n.Icon size={28} /> : null}
+              <n.Icon size={28} />
             </motion.div>
-            <span className="mt-2 whitespace-nowrap text-[11px] font-medium text-muted-foreground">{n.label}</span>
+            <span className="mt-2 whitespace-nowrap text-[11px] font-medium text-muted-foreground">{text.nodes[n.id]}</span>
           </button>
         ))}
 
@@ -256,7 +235,7 @@ export function WorkflowAnimation() {
           style={{ left: N.n8n.x, top: N.n8n.y + 52, transform: "translate(-50%, 0)" }}
         >
           <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-secondary">
-            Automation Brain
+            {text.hub}
           </span>
         </div>
       </div>
@@ -276,17 +255,17 @@ export function WorkflowAnimation() {
                 color: activeModal?.color 
               }}
             >
-              {activeModal?.modal?.icon === "bot" ? (
+              {activeModal?.modal === "review" ? (
                 <Bot className="h-8 w-8" />
               ) : (
                 <Workflow className="h-8 w-8" />
               )}
             </div>
             <DialogTitle className="text-center text-xl font-bold">
-              {activeModal?.modal?.title}
+              {activeModal?.modal === "rules" ? text.rulesTitle : text.reviewTitle}
             </DialogTitle>
             <DialogDescription className="text-center text-base text-muted-foreground leading-relaxed">
-              {activeModal?.modal?.description}
+              {activeModal?.modal === "rules" ? text.rulesBody : text.reviewBody}
             </DialogDescription>
           </DialogHeader>
           <div className="mt-6 flex flex-col gap-3">
@@ -297,14 +276,14 @@ export function WorkflowAnimation() {
               }}
               className="w-full rounded-full bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 text-white font-semibold hover:from-fuchsia-500 hover:via-purple-500 hover:to-cyan-400"
             >
-              Request Free Consultation
+              {text.cta}
             </Button>
             <Button 
               variant="ghost" 
               onClick={() => setActiveModal(null)}
               className="w-full text-muted-foreground hover:text-foreground"
             >
-              Close
+              {text.close}
             </Button>
           </div>
         </DialogContent>

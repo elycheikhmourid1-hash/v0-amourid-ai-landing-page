@@ -1,3 +1,5 @@
+-- Historical. Website forms no longer insert here.
+-- Every form posts to /api/contact, which stores the lead in Postgres (DATABASE_URL).
 -- AICore Digital — smart contact form leads.
 -- Run once in Supabase SQL editor (project "mawid"). Idempotent.
 -- Security model: anon may INSERT only. No SELECT/UPDATE/DELETE for anon/authenticated.

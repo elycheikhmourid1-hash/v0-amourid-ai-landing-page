@@ -1,10 +1,9 @@
 "use client"
 
-import Link from "next/link"
-import { ArrowLeft, MessageCircle } from "lucide-react"
+import { MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { LogoMark } from "@/components/logo"
-import { LanguageSwitcher } from "@/components/language-switcher"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
 import { useLanguage, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -172,26 +171,7 @@ export function RoboticsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <LogoMark box={40} />
-            <span className="text-lg font-bold tracking-tighter text-foreground font-mono uppercase">
-              AICore Digital
-            </span>
-          </Link>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <Link
-              href="/"
-              className="hidden sm:flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              {text.back}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="px-6 pb-24 pt-32">
         <div className="mx-auto max-w-6xl">
@@ -213,6 +193,7 @@ export function RoboticsPage() {
           <RoboticsEmbed />
         </div>
       </main>
+      <Footer />
     </div>
   )
 }
