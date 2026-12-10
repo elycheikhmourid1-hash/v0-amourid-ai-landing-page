@@ -1,6 +1,13 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+
+export const metadata: Metadata = {
+  title: "Terms of Use | AICore Digital",
+  description:
+    "Terms of use for the AICore Digital LLC website. Information on the site is general. Paid work starts only with a written statement of work.",
+}
 
 export default function TermsPage() {
   return (

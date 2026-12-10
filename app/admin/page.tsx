@@ -7,6 +7,7 @@ import { LeadsTable } from "@/components/admin/leads-table"
 
 export const metadata = {
   title: "Leads Dashboard | AICore Digital",
+  description: "Internal leads dashboard for AICore Digital LLC.",
   robots: { index: false, follow: false },
 }
 

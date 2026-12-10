@@ -1,6 +1,13 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | AICore Digital",
+  description:
+    "Privacy policy for AICore Digital LLC, a Virginia limited liability company. What we collect, what we do not do, and how Virginia consumers can make a request.",
+}
 
 export default function PrivacyPage() {
   return (

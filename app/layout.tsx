@@ -28,6 +28,7 @@ const tajawal = Tajawal({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://aicoredigital.com'),
   title: 'AICORE DIGITAL - AI Automation for Smarter Business | Richmond, VA',
   description:
     'AICORE DIGITAL is a Richmond, Virginia-based AI automation agency founded by Ely Cheikh Mourid. We specialize in workflow automation, data analytics, and intelligent AI solutions for businesses. Request a free consultation today.',
@@ -45,19 +46,22 @@ export const metadata: Metadata = {
   creator: 'Ely Cheikh Mourid',
   publisher: 'AICORE DIGITAL',
   openGraph: {
-    title: 'AICORE DIGITAL - AI Automation for Smarter Business',
-    description:
-      'Automate workflows, unlock data insights, and deliver intelligent AI solutions with AICORE DIGITAL. Founded by Ely Cheikh Mourid. Based in Richmond, Virginia.',
     type: 'website',
     locale: 'en_US',
     siteName: 'AICORE DIGITAL',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'AICore Digital',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AICORE DIGITAL - AI Automation for Smarter Business',
-    description:
-      'Automate workflows, unlock data insights, and deliver intelligent AI solutions with AICORE DIGITAL. Founded by Ely Cheikh Mourid.',
     creator: '@aicoredigital',
+    images: ['/og.png'],
   },
   robots: {
     index: true,
