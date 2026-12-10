@@ -29,17 +29,17 @@ const tajawal = Tajawal({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aicoredigital.com'),
-  title: 'AICORE DIGITAL - AI Automation for Smarter Business | Richmond, VA',
+  title: 'AICore Digital — Supervised automation and case-instruction tools',
   description:
-    'AICORE DIGITAL is a Richmond, Virginia-based AI automation agency founded by Ely Cheikh Mourid. We specialize in workflow automation, data analytics, and intelligent AI solutions for businesses. Request a free consultation today.',
+    'AICore Digital LLC in Henrico, Virginia builds supervised AI automation and case-instruction tools for companies and institutions. A person decides. Request a quote.',
   keywords: [
-    'AI automation Richmond',
-    'workflow automation',
-    'data analytics',
-    'smart automated responses',
-    'business automation Virginia',
-    'AICORE DIGITAL',
-    'AI consulting Richmond VA',
+    'supervised AI automation',
+    'instruction desk',
+    'case instruction tools',
+    'human in the loop',
+    'public sector automation',
+    'AICore Digital',
+    'Henrico Virginia',
     'Ely Cheikh Mourid',
   ],
   authors: [{ name: 'Ely Cheikh Mourid', url: 'https://aicoredigital.com' }],

@@ -1,68 +1,63 @@
+"use client"
+
+import Link from "next/link"
 import { FileText, Shield, Building2 } from "lucide-react"
 import { TiltCard } from "@/components/tilt-card"
 import { Reveal } from "@/components/reveal"
+import { useLanguage } from "@/lib/i18n"
+import { offersCopy, pickLocale } from "@/lib/copy/site"
 
-const services = [
-  {
-    icon: Building2,
-    title: "Companies",
-    description:
-      "Intake, routing, drafts, and reporting for operators in the United States. Anything that leaves the building is approved by a person.",
-    features: ["Workflow intake", "Supervised drafts", "Named owner on every send"],
-  },
-  {
-    icon: Shield,
-    title: "Institutions",
-    description:
-      "Ninety-day pilots for instruction desks: classify files, summarize exhibits, track deadlines, keep an audit log. The authority decides.",
-    features: ["Human-in-the-loop", "Client-named hosting", "No model training on the file"],
-  },
-  {
-    icon: FileText,
-    title: "Briefings",
-    description:
-      "Short written notes a ministry or a company can file. Not a chatbot. Not a mass-mail product.",
-    features: ["Written scope first", "Processor role only", "Deletion certificate at close"],
-  },
-]
+const icons = [Shield, Building2, FileText]
+
+const more: Record<string, string> = {
+  en: "Portfolio and sample engagements",
+  ar: "المحفظة ونماذج الأعمال",
+  fr: "Portefeuille et missions illustratives",
+}
 
 export function Services() {
+  const { locale } = useLanguage()
+  const text = pickLocale(locale, offersCopy)
+
   return (
     <section id="services" className="relative px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-16 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">
-            What we do
-          </p>
-          <h2 className="text-pretty text-3xl font-bold tracking-tight sm:text-4xl font-mono shimmer">
-            Two paths. One rule: a human decides.
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            AICore Digital LLC is a Virginia company. We do not sell lead-chasing agents to governments.
-          </p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">{text.eyebrow}</p>
+          <h2 className="text-pretty font-mono text-3xl font-bold tracking-tight shimmer sm:text-4xl">{text.title}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{text.intro}</p>
         </Reveal>
 
         <div className="grid gap-6 md:grid-cols-3" style={{ perspective: 1200 }}>
-          {services.map((service, i) => (
-            <Reveal key={service.title} delay={i * 0.12}>
-              <TiltCard className="h-full rounded-2xl glass p-8 transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/10">
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-accent-secondary/20 ring-1 ring-primary/30">
-                  <service.icon className="h-6 w-6 text-primary-foreground" />
-                </div>
-                <h3 className="mb-3 text-xl font-bold text-foreground font-mono">{service.title}</h3>
-                <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
-                <ul className="flex flex-col gap-2">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent-secondary shadow-[0_0_8px_2px] shadow-accent-secondary/50" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </TiltCard>
-            </Reveal>
-          ))}
+          {text.offers.map((offer, i) => {
+            const Icon = icons[i] ?? FileText
+            return (
+              <Reveal key={offer.id} delay={i * 0.12}>
+                <TiltCard className="h-full rounded-2xl glass p-8 transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/10">
+                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-accent-secondary/20 ring-1 ring-primary/30">
+                    <Icon className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">{offer.audience}</p>
+                  <h3 className="mb-3 font-mono text-xl font-bold text-foreground">{offer.title}</h3>
+                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{offer.summary}</p>
+                  <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                    <span className="font-medium text-foreground">{offer.timelineLabel}. </span>
+                    {offer.timeline}
+                  </p>
+                  <Link href={`/services#${offer.id}`} className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary">
+                    {offer.scopeLabel}
+                  </Link>
+                </TiltCard>
+              </Reveal>
+            )
+          })}
         </div>
+
+        <p className="mt-10">
+          <Link href="/products#samples" className="text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            {more[locale] ?? more.en}
+          </Link>
+        </p>
       </div>
     </section>
   )
