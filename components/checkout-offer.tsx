@@ -2,7 +2,6 @@ import { Bot, Check, Lock } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 
 // Stripe Payment Link (live mode) for the one-time $190 service.
-// Set once the link is created in Stripe.
 export const CHECKOUT_URL = "https://buy.stripe.com/9B68wId7V8IAfQ1aUy5AQ02"
 
 const included = [
