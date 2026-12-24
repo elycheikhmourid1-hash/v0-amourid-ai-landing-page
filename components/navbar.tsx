@@ -9,6 +9,7 @@ import { LogoMark } from "@/components/logo"
 import { LanguageSwitcher } from "@/components/language-switcher"
 
 const links = [
+  { label: "Briefings", href: "/briefings", route: true },
   { label: "Founder", href: "/founder", route: true },
   { label: "Desk", href: "/desk", route: true },
   { label: "Products", href: "/products", route: true },
@@ -31,7 +32,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 xl:flex">
+        <nav className="hidden items-center gap-6 xl:flex">
           {links.map((link) =>
             link.route ? (
               <Link key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-foreground">

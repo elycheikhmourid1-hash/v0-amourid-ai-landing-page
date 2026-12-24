@@ -8,7 +8,7 @@ import {
   Languages,
   GraduationCap,
   Mail,
-  Phone,
+  ExternalLink,
   Building2,
   Radio,
 } from "lucide-react"
@@ -91,9 +91,13 @@ export default function FounderPage() {
                 </a>
               </Button>
               <Button asChild variant="outline" className="rounded-full">
-                <a href="tel:+18044853384">
-                  <Phone className="mr-2 h-4 w-4" />
-                  +1 (804) 485-3384
+                <a
+                  href="https://www.linkedin.com/in/ely-cheikh-mourid-7150b12b2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  LinkedIn
                 </a>
               </Button>
             </div>
@@ -118,6 +122,9 @@ export default function FounderPage() {
           </motion.section>
 
           <motion.section variants={item} className="flex flex-wrap gap-3 border-t border-border pt-10">
+            <Button asChild variant="outline" className="rounded-full">
+              <Link href="/briefings">Briefings</Link>
+            </Button>
             <Button asChild variant="outline" className="rounded-full">
               <Link href="/services">Services</Link>
             </Button>

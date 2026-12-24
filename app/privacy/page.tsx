@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
         <p className="mt-2 text-sm text-muted-foreground">Last updated: September 19, 2026</p>
         <p className="mt-6 text-sm text-muted-foreground">
-          AICore Digital LLC is a Virginia limited liability company. Contact: elycheikh@aicoredigital.com · +1 (804) 485-3384 · Richmond, Virginia.
+          AICore Digital LLC is a Virginia limited liability company. Contact: elycheikh@aicoredigital.com · 2927 Williamsburg Road, Henrico, VA 23231.
         </p>
         <h2 className="mt-10 text-xl font-semibold">What we collect</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

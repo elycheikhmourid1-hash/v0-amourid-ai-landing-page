@@ -19,6 +19,9 @@ export function Footer() {
           </div>
 
           <nav className="flex flex-wrap items-center justify-center gap-6">
+            <a href="/briefings" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Briefings
+            </a>
             <a href="/#services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Services
             </a>
@@ -36,9 +39,6 @@ export function Footer() {
           <div className="flex flex-col items-center gap-1 md:items-end">
             <a className="text-sm text-muted-foreground hover:text-foreground" href="mailto:elycheikh@aicoredigital.com">
               elycheikh@aicoredigital.com
-            </a>
-            <a className="text-sm text-muted-foreground hover:text-foreground" href="tel:+18044853384">
-              +1 (804) 485-3384
             </a>
             <a
               className="text-sm text-muted-foreground hover:text-foreground"
