@@ -17,7 +17,7 @@ export async function GET(
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${filename}"`,
-      "Cache-Control": "public, max-age=86400, immutable",
+      "Cache-Control": "public, max-age=0, must-revalidate",
     },
   })
 }
