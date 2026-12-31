@@ -63,8 +63,8 @@ const content = {
       },
       {
         label: "Payment Terms",
-        value: "Zero Upfront Fee",
-        detail: "Invoiced and payable strictly upon delivery and client acceptance.",
+        value: "Fixed Price, Paid Upfront",
+        detail: "Paid upfront through secure Stripe checkout. Custom scopes available on request.",
       },
       {
         label: "Counterparties",
@@ -87,6 +87,9 @@ const content = {
     bottomCtaDesc:
       "Send your target sector or project question by email. We respond directly with a tailored 1-page scope proposal.",
     linkedinLabel: "LinkedIn Profile",
+    fixedTitle: "Mauritania Market-Entry Briefs",
+    fixedDesc: "Ready-to-order research briefs at fixed prices: Snapshot $500, Standard $1,500, and Premium $2,500.",
+    fixedCta: "View fixed-price briefs",
   },
   ar: {
     eyebrow: "مكتب الاستشارات التنفيذية · القطاع الخاص حصراً",
@@ -132,8 +135,8 @@ const content = {
       },
       {
         label: "شروط السداد",
-        value: "دون دفعات مقدّمة",
-        detail: "تُستحق الأتعاب حصراً بعد التسليم وقبول العميل للمذكرة.",
+        value: "سعر ثابت يُدفع مقدّماً",
+        detail: "يتم الدفع مقدّماً عبر صفحة الدفع الآمنة من Stripe. ويمكن طلب نطاق عمل مخصّص.",
       },
       {
         label: "نطاق التعامل",
@@ -156,6 +159,9 @@ const content = {
     bottomCtaDesc:
       "أرسلوا قطاعكم المستهدف أو استفساركم عبر البريد الإلكتروني المباشر، وسنردّ عليكم بمقترح نطاق مخصّص من صفحة واحدة.",
     linkedinLabel: "حساب لينكدإن",
+    fixedTitle: "مذكرات دخول السوق الموريتانية",
+    fixedDesc: "مذكرات بحثية جاهزة للطلب بأسعار ثابتة: الموجزة 500 دولار، والأساسية 1,500 دولار، والمتقدمة 2,500 دولار.",
+    fixedCta: "عرض المذكرات ذات الأسعار الثابتة",
   },
 } as const
 
@@ -216,6 +222,9 @@ export default function BriefingsPage() {
                 <Mail className="h-4 w-4" />
                 {t.ctaEmail}
               </a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="rounded-full">
+              <Link href="/mauritania-briefs">{t.fixedCta}</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="rounded-full">
               <a href="/briefs/AICore_Digital_Capability_Brief_AR.pdf" download>
@@ -291,6 +300,16 @@ export default function BriefingsPage() {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-border bg-secondary/20 p-6 sm:p-8">
+          <h2 className="text-2xl font-bold tracking-tight">{t.fixedTitle}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{t.fixedDesc}</p>
+          <div className="mt-5">
+            <Button asChild size="lg" className="rounded-full font-semibold">
+              <Link href="/mauritania-briefs">{t.fixedCta}</Link>
+            </Button>
           </div>
         </section>
 
