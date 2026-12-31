@@ -1,6 +1,12 @@
 import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { Reveal } from "@/components/reveal"
+import { TiltCard } from "@/components/tilt-card"
+import { StatStrip } from "@/components/mauritania-briefs/stat-strip"
+import { MauritaniaMap } from "@/components/mauritania-briefs/mauritania-map"
+import { BriefConfigurator } from "@/components/mauritania-briefs/brief-configurator"
+import { SampleStack } from "@/components/mauritania-briefs/sample-stack"
 import {
   Check,
   Lock,
@@ -15,6 +21,8 @@ import {
   Clock,
   Languages,
   BadgeCheck,
+  ArrowRight,
+  Compass,
 } from "lucide-react"
 
 // Stripe Payment Links (live mode), one per tier. Same pattern as components/checkout-offer.tsx.
@@ -23,7 +31,7 @@ const TIERS = [
     name: "Snapshot",
     price: "$500",
     delivery: "5 business days",
-    summary: "A concise first read of the market before you commit time or travel.",
+    summary: "A concise first read of the market before you commit budget or travel.",
     items: [
       "5-page brief",
       "Market size",
@@ -32,26 +40,26 @@ const TIERS = [
       "Main risks",
     ],
     url: "https://buy.stripe.com/cNieV65Ft2kcbzL0fU5AQ03",
-    featured: false,
+    recommended: false,
   },
   {
     name: "Standard",
     price: "$1,500",
     delivery: "10 business days",
-    summary: "A full brief plus a named list of the private companies to approach.",
+    summary: "A full sector brief plus a named list of the private companies to approach.",
     items: [
       "15–20 page brief",
       "Everything in Snapshot, in depth",
       "Named list of 20 target private buyers and distributors, with roles",
     ],
     url: "https://buy.stripe.com/8x2bIUgk79MEcDP6Ei5AQ04",
-    featured: true,
+    recommended: true,
   },
   {
     name: "Premium",
     price: "$2,500",
     delivery: "15 business days",
-    summary: "The Standard brief, a call to discuss it, and a plan for entering the market.",
+    summary: "The Standard brief, a direct call to walk through it, and an entry plan.",
     items: [
       "Everything in Standard",
       "30-minute call",
@@ -59,238 +67,384 @@ const TIERS = [
       "Partner shortlist",
     ],
     url: "https://buy.stripe.com/8x2dR24BpbUM47j4wa5AQ05",
-    featured: false,
+    recommended: false,
   },
 ]
 
 const SAMPLE_PDF = "/mauritania-briefs/sample"
 
 const audiences = [
-  { icon: Pickaxe, label: "Mining suppliers" },
-  { icon: Fuel, label: "Energy and oil & gas services" },
-  { icon: Plane, label: "Aviation" },
-  { icon: Fish, label: "Fisheries" },
-  { icon: Wheat, label: "Agri-food import" },
+  { icon: Pickaxe, label: "Mining suppliers", sub: "Iron ore, gold & copper corridors" },
+  { icon: Fuel, label: "Energy & oil/gas", sub: "Offshore LNG & power services" },
+  { icon: Plane, label: "Aviation", sub: "Executive & industrial charters" },
+  { icon: Fish, label: "Fisheries", sub: "Nouadhibou cold-chain & processing" },
+  { icon: Wheat, label: "Agri-food import", sub: "Private distributors & importers" },
 ]
 
 const steps = [
-  { n: "1", t: "Order and pay securely", d: "Choose a tier and pay through Stripe. At checkout, give your name, company, and sector or product." },
-  { n: "2", t: "We confirm the scope", d: "We email you to confirm the sector, the product, and the questions the brief must answer." },
-  { n: "3", t: "You receive the brief", d: "Your brief is delivered by email within the delivery time of your tier, counted in business days from scope confirmation." },
+  {
+    n: "01",
+    t: "Order and pay securely",
+    d: "Choose a tier and pay upfront through Stripe. At checkout, enter your name, company, email, and sector or product.",
+  },
+  {
+    n: "02",
+    t: "Scope confirmation",
+    d: "We email you directly to confirm your product, target corridor, and the specific questions the brief must answer.",
+  },
+  {
+    n: "03",
+    t: "Delivered in days",
+    d: "Receive your sourced PDF brief by email within your tier's delivery window (5, 10, or 15 business days from confirmation).",
+  },
 ]
 
 export default function MauritaniaBriefsPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="relative min-h-screen overflow-x-clip bg-[#05060f] text-foreground">
+      {/* Subtle film-grain texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 opacity-[0.04]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+        }}
+      />
+
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative px-6 pt-36 pb-16">
+      {/* ================= CINEMATIC HERO ================= */}
+      <section className="relative z-10 overflow-hidden px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
+        {/* Animated mesh / aurora backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-0 h-[560px] w-[960px] -translate-x-1/2 rounded-full bg-gradient-to-r from-fuchsia-600/25 via-purple-600/20 to-cyan-500/25 blur-[130px] motion-reduce:animate-none animate-pulse" />
+          <div className="absolute right-[8%] top-[28%] h-[340px] w-[420px] rounded-full bg-[#e2c77a]/15 blur-[120px]" />
+          <div
+            className="absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
+              maskImage: "radial-gradient(ellipse at 50% 30%, black 25%, transparent 75%)",
+            }}
+          />
+        </div>
+
         <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-accent">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#e2c77a]/35 bg-[#e2c77a]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#f3dfb0]">
+            <Compass className="h-3.5 w-3.5" />
             Mauritania Market-Entry Briefs · Private Sector Only
-          </p>
-          <h1 className="text-balance font-mono text-4xl font-bold tracking-tight sm:text-5xl">
-            Know the market before you enter Mauritania
+          </div>
+
+          <h1 className="text-balance font-mono text-4xl font-black tracking-tight sm:text-6xl lg:text-[4.25rem] lg:leading-[1.06]">
+            Mauritania is opening.{" "}
+            <span className="bg-gradient-to-r from-fuchsia-400 via-[#e2c77a] to-cyan-300 bg-clip-text text-transparent">
+              Know who buys before you land.
+            </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Fixed-price research briefs for foreign private companies entering Mauritania and the Sahel:
-            market size, key buyers and importers, regulation, and risks, prepared from verified sources
-            and delivered in days, not months.
+
+          <p className="mx-auto mt-7 max-w-3xl text-pretty text-lg leading-relaxed text-slate-300 sm:text-xl">
+            Fixed-price market-entry briefs for foreign private companies entering Mauritania and
+            the Sahel: market size, named private buyers and importers, local-content regulation,
+            and entry risks—delivered in days, not months.
           </p>
-          <p className="mx-auto mt-3 max-w-3xl text-base text-muted-foreground" lang="fr">
-            Notes d&apos;entrée sur le marché mauritanien pour les entreprises privées étrangères : acheteurs,
-            réglementation et risques, à prix fixe.
+
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" lang="fr">
+            Notes d&apos;entrée sur le marché mauritanien pour les entreprises privées étrangères :
+            acheteurs, réglementation et risques, à prix fixe.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
             <a
               href="#tiers"
-              className="tactile inline-flex h-12 items-center justify-center rounded-full px-8 text-base font-bold text-white bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:via-purple-500 hover:to-cyan-400 shadow-2xl shadow-purple-600/40"
+              className="tactile inline-flex h-13 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 px-8 text-base font-bold text-white shadow-2xl shadow-purple-600/40 hover:from-fuchsia-500 hover:via-purple-500 hover:to-cyan-400"
             >
               See the three tiers
+              <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href={SAMPLE_PDF}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-8 text-base font-semibold text-foreground hover:bg-secondary"
+              className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-[#e2c77a]/45 bg-white/[0.03] px-8 text-base font-semibold text-[#f5e3b5] backdrop-blur-md transition-colors hover:bg-[#e2c77a]/15"
             >
               <FileDown className="h-5 w-5" />
-              Download the free sample (PDF)
+              Download free sample (PDF)
             </a>
           </div>
-          <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-            <Lock className="h-3.5 w-3.5" />
-            Secure checkout by Stripe · Payment upfront · One-time payment
+
+          <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="h-3.5 w-3.5 text-cyan-300" />
+              Secure upfront checkout by Stripe
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>One-time payment</span>
+            <span aria-hidden="true">·</span>
+            <span>US LLC · Full FCPA compliance</span>
           </p>
         </div>
       </section>
 
-      {/* Who it's for */}
-      <section className="px-6 py-14">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center font-mono text-2xl font-bold sm:text-3xl">Who it&apos;s for</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-            Foreign private companies evaluating or preparing entry into Mauritania and the Sahel, including:
-          </p>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {audiences.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex flex-col items-center rounded-2xl border border-border bg-card/60 p-5 text-center">
-                <Icon className="h-7 w-7 text-accent-secondary" />
-                <p className="mt-3 text-sm font-medium">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ================= SOURCED STAT STRIP ================= */}
+      <div className="relative z-10">
+        <StatStrip />
+      </div>
 
-      {/* Tiers */}
-      <section id="tiers" className="px-6 py-14">
+      {/* ================= INTERACTIVE MAP ================= */}
+      <div className="relative z-10">
+        <Reveal>
+          <MauritaniaMap />
+        </Reveal>
+      </div>
+
+      {/* ================= WHO IT'S FOR ================= */}
+      <section className="relative z-10 px-6 py-16">
         <div className="mx-auto max-w-6xl">
-          <h2 className="text-center font-mono text-2xl font-bold sm:text-3xl">Three fixed-price tiers</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-            Each brief is prepared for your sector and product. Payment is collected upfront through Stripe.
-          </p>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {TIERS.map((tier) => (
-              <div
-                key={tier.name}
-                className={`relative flex flex-col rounded-2xl border bg-card/60 p-7 ${
-                  tier.featured ? "border-primary/60 ring-1 ring-primary/40 shadow-2xl shadow-primary/10" : "border-border"
-                }`}
-              >
-                {tier.featured ? (
-                  <span className="absolute -top-3 left-7 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                    Named buyer list included
-                  </span>
-                ) : null}
-                <h3 className="font-mono text-xl font-bold">{tier.name}</h3>
-                <p className="mt-3 font-mono text-4xl font-black tracking-tight">{tier.price}</p>
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <Clock className="h-4 w-4" /> Delivered in {tier.delivery}
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{tier.summary}</p>
-                <ul className="mt-5 flex flex-1 flex-col gap-2">
-                  {tier.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-secondary" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={tier.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tactile mt-7 inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-base font-bold text-white bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:via-purple-500 hover:to-cyan-400 shadow-xl shadow-purple-600/30"
-                >
-                  Order {tier.name} — {tier.price}
-                </a>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <Lock className="h-3.5 w-3.5" /> Secure checkout by Stripe
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Sample */}
-      <section className="px-6 py-14">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-card/60 p-8 sm:p-10">
-          <div className="grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-center">
-            <div>
-              <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">Free sample</p>
-              <h2 className="font-mono text-2xl font-bold">
-                Mauritania 2027: Offshore Gas &amp; Mining Supply-Chain Opportunities for Private Suppliers
+          <Reveal>
+            <div className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-fuchsia-300">
+                Target Industries
+              </p>
+              <h2 className="mt-2 font-mono text-2xl font-bold sm:text-3xl">
+                Built for foreign private companies entering Mauritania &amp; the Sahel
               </h2>
-              <p className="mt-4 text-muted-foreground">
-                A 4-page sample brief built only from cited public sources: market snapshot, key operators,
-                regulation, and risks. It shows the format and sourcing standard of our paid briefs.
-              </p>
             </div>
-            <a
-              href={SAMPLE_PDF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-base font-semibold hover:bg-secondary"
-            >
-              <FileDown className="h-5 w-5" />
-              Download sample PDF
-            </a>
-          </div>
+            <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {audiences.map(({ icon: Icon, label, sub }) => (
+                <div
+                  key={label}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-cyan-400/40"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500/20 to-cyan-500/20 ring-1 ring-white/10">
+                    <Icon className="h-5 w-5 text-cyan-300" />
+                  </div>
+                  <p className="mt-4 font-mono text-sm font-bold text-foreground">{label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{sub}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="px-6 py-14">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center font-mono text-2xl font-bold sm:text-3xl">How it works</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {steps.map((s) => (
-              <div key={s.n} className="rounded-2xl border border-border bg-card/60 p-6">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/20 font-mono font-bold text-foreground ring-1 ring-primary/40">
-                  {s.n}
-                </div>
-                <h3 className="mt-4 font-semibold">{s.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
-              </div>
+      {/* ================= INTERACTIVE CONFIGURATOR ================= */}
+      <div className="relative z-10">
+        <Reveal>
+          <BriefConfigurator />
+        </Reveal>
+      </div>
+
+      {/* ================= THREE TIER CARDS ================= */}
+      <section id="tiers" className="relative z-10 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <div className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e2c77a]">
+                Fixed-Price Offers
+              </p>
+              <h2 className="mt-2 font-mono text-3xl font-bold sm:text-4xl">
+                Three clear tiers, paid upfront
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+                Prepared specifically for your sector and product. No subscriptions, no vague
+                retainers.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {TIERS.map((tier, idx) => (
+              <Reveal key={tier.name} delay={idx * 0.08}>
+                <TiltCard
+                  intensity={6}
+                  className={`relative flex h-full flex-col rounded-3xl border p-7 backdrop-blur-xl sm:p-8 ${
+                    tier.recommended
+                      ? "border-[#e2c77a]/70 bg-gradient-to-b from-[#161331]/95 via-[#0e1024]/95 to-[#0a1324]/95 ring-1 ring-[#e2c77a]/40 shadow-2xl shadow-purple-900/35"
+                      : "border-white/10 bg-white/[0.03]"
+                  }`}
+                >
+                  {tier.recommended ? (
+                    <span className="mb-4 inline-flex w-fit items-center rounded-full bg-gradient-to-r from-[#e2c77a] to-amber-300 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0b1224]">
+                      Recommended
+                    </span>
+                  ) : (
+                    <span className="mb-4 inline-flex w-fit items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-muted-foreground">
+                      Fixed price
+                    </span>
+                  )}
+
+                  <h3 className="font-mono text-2xl font-bold text-foreground">{tier.name}</h3>
+                  <p className="mt-3 font-mono text-5xl font-black tracking-tight text-foreground">
+                    {tier.price}
+                  </p>
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-cyan-300">
+                    <Clock className="h-4 w-4" />
+                    Delivered in {tier.delivery}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-300">{tier.summary}</p>
+
+                  <ul className="mt-6 flex flex-1 flex-col gap-2.5">
+                    {tier.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#e2c77a]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a
+                    href={tier.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`tactile mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition-all ${
+                      tier.recommended
+                        ? "bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 text-white shadow-xl shadow-purple-600/35 hover:from-fuchsia-500 hover:via-purple-500 hover:to-cyan-400"
+                        : "border border-white/15 bg-white/[0.06] text-white hover:border-cyan-400/50 hover:bg-white/[0.11]"
+                    }`}
+                  >
+                    Order {tier.name} — {tier.price}
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+                    <Lock className="h-3.5 w-3.5" />
+                    Secure checkout by Stripe
+                  </p>
+                </TiltCard>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Founder */}
-      <section className="px-6 py-14">
-        <div className="mx-auto max-w-4xl">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent">Prepared by</p>
-          <h2 className="font-mono text-2xl font-bold sm:text-3xl">Ely Cheikh Mourid — Founder, AICore Digital LLC</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-card/60 p-5">
-              <ShieldCheck className="h-6 w-6 text-accent-secondary" />
-              <p className="mt-3 text-sm text-muted-foreground">
-                Mauritanian. Former Mauritanian army information-systems and telecom officer (2017 – March 2023), trained at COMSIC, Rennes, France.
-              </p>
+      {/* ================= 3D SAMPLE STACK ================= */}
+      <div className="relative z-10">
+        <Reveal>
+          <SampleStack />
+        </Reveal>
+      </div>
+
+      {/* ================= HOW IT WORKS ================= */}
+      <section className="relative z-10 px-6 py-16">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <h2 className="text-center font-mono text-2xl font-bold sm:text-3xl">How it works</h2>
+            <div className="mt-9 grid gap-5 md:grid-cols-3">
+              {steps.map((s) => (
+                <div
+                  key={s.n}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md"
+                >
+                  <span className="font-mono text-2xl font-black text-[#e2c77a]">{s.n}</span>
+                  <h3 className="mt-3 font-mono text-base font-bold text-foreground">{s.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+                </div>
+              ))}
             </div>
-            <div className="rounded-2xl border border-border bg-card/60 p-5">
-              <Languages className="h-6 w-6 text-accent-secondary" />
-              <p className="mt-3 text-sm text-muted-foreground">Works in Arabic, French, and English, including local sources and documents.</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card/60 p-5">
-              <BadgeCheck className="h-6 w-6 text-accent-secondary" />
-              <p className="mt-3 text-sm text-muted-foreground">AICore Digital LLC is a member of NVIDIA Inception.</p>
-            </div>
-          </div>
-          <p className="mt-4 text-sm">
-            <Link href="/founder" className="text-accent-secondary hover:underline">Read the founder profile</Link>
-          </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* Compliance + contact */}
-      <section className="px-6 py-14 pb-24">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-card/60 p-8">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-accent-secondary" />
-            <div>
-              <h2 className="font-semibold">Compliance</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Private-sector research only, with no government intermediation. Our briefs support commercial
-                decisions by private companies and are prepared in line with the US Foreign Corrupt Practices Act (FCPA).
-              </p>
+      {/* ================= FOUNDER BLOCK WITH REAL PORTRAIT ================= */}
+      <section className="relative z-10 px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.015] p-7 backdrop-blur-xl sm:p-10">
+              <div className="grid gap-8 md:grid-cols-[240px_1fr] md:items-center">
+                {/* Unaltered real portrait */}
+                <div className="mx-auto w-52 overflow-hidden rounded-2xl border border-[#e2c77a]/50 bg-[#0b0e1d] shadow-2xl shadow-black/60 md:mx-0 md:w-60">
+                  <img
+                    src="/mauritania-briefs/assets/ely-portrait.jpg"
+                    alt="Ely Cheikh Mourid — Founder, AICore Digital LLC"
+                    width={560}
+                    height={700}
+                    loading="lazy"
+                    decoding="async"
+                    className="block aspect-[4/5] w-full object-cover object-top"
+                  />
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e2c77a]">
+                    Prepared Directly By
+                  </p>
+                  <h2 className="mt-2 font-mono text-2xl font-bold sm:text-3xl">
+                    Ely Cheikh Mourid — Founder, AICore Digital LLC
+                  </h2>
+
+                  <div className="mt-5 grid gap-3.5 sm:grid-cols-3">
+                    <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
+                      <ShieldCheck className="h-5 w-5 text-[#e2c77a]" />
+                      <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+                        Mauritanian. Former Mauritanian army information-systems &amp; telecom
+                        officer (2017 – March 2023), trained at COMSIC, Rennes, France.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
+                      <Languages className="h-5 w-5 text-cyan-300" />
+                      <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+                        Works in Arabic, French, and English across primary local documents and
+                        public records.
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
+                      <BadgeCheck className="h-5 w-5 text-fuchsia-300" />
+                      <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+                        AICore Digital LLC is a member of NVIDIA Inception.
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="mt-5 text-sm">
+                    <Link
+                      href="/founder"
+                      className="inline-flex items-center gap-1.5 font-semibold text-cyan-300 hover:underline"
+                    >
+                      Read the founder profile
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="mt-6 flex items-start gap-3 border-t border-border pt-6">
-            <Mail className="mt-1 h-6 w-6 shrink-0 text-accent-secondary" />
-            <div>
-              <h2 className="font-semibold">Questions before ordering?</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Write to{" "}
-                <a href="mailto:elycheikh@aicoredigital.com" className="text-accent-secondary hover:underline">
-                  elycheikh@aicoredigital.com
-                </a>
-                .
-              </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= COMPLIANCE & CONTACT ================= */}
+      <section className="relative z-10 px-6 pt-4 pb-24">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div className="flex items-start gap-3.5">
+              <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#e2c77a]" />
+              <div>
+                <h2 className="font-mono text-base font-bold text-foreground">
+                  Compliance &amp; Scope
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Private-sector research only, with no government intermediation. Briefs support
+                  commercial decisions by private companies and are prepared in compliance with the
+                  US Foreign Corrupt Practices Act (FCPA).
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3.5 md:border-l md:border-white/10 md:pl-8">
+              <Mail className="mt-0.5 h-6 w-6 shrink-0 text-cyan-300" />
+              <div>
+                <h2 className="font-mono text-base font-bold text-foreground">
+                  Questions before ordering?
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Write directly to{" "}
+                  <a
+                    href="mailto:elycheikh@aicoredigital.com"
+                    className="font-semibold text-cyan-300 hover:underline"
+                  >
+                    elycheikh@aicoredigital.com
+                  </a>{" "}
+                  with your target sector or product.
+                </p>
+              </div>
             </div>
           </div>
         </div>
