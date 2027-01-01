@@ -1,33 +1,27 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { FounderMessage } from "@/components/founder-message"
-import { AutomationSimulator } from "@/components/automation-simulator"
-import { AgentPlayground } from "@/components/agent-playground"
-import { IndustrySimulator } from "@/components/industry-simulator"
-import { Services } from "@/components/services"
-import { CheckoutOffer } from "@/components/checkout-offer"
-import { RoboticsOps } from "@/components/robotics-ops"
-import { HowWeWork } from "@/components/how-we-work"
-import { Testimonials } from "@/components/testimonials"
-import { Contact } from "@/components/contact"
+import { HomeSections } from "@/components/home-sections"
 import { Footer } from "@/components/footer"
 import { FloatingCta } from "@/components/floating-cta"
+import { homeCopy } from "@/lib/home-copy"
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeCopy.en.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+}
 
 export default function Home() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Navbar />
       <Hero />
-      <FounderMessage />
-      <AutomationSimulator />
-      <AgentPlayground />
-      <IndustrySimulator />
-      <Services />
-      <CheckoutOffer />
-      <RoboticsOps />
-      <HowWeWork />
-      <Testimonials />
-      <Contact />
+      <HomeSections />
       <Footer />
       <FloatingCta />
     </main>
