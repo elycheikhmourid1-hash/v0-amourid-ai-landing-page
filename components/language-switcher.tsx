@@ -35,7 +35,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         }`}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        aria-label="Select language"
+        aria-label={`Select language, ${localeNames[locale]}`}
       >
         <Globe className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
         <span className={`font-medium ${compact ? "text-xs" : "text-sm"}`}>

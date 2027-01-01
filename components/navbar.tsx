@@ -2,96 +2,128 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { LeadFormDialog } from "@/components/lead-form-dialog"
 import { LogoMark } from "@/components/logo"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import { useLanguage } from "@/lib/i18n"
+import { homeCopy } from "@/lib/home-copy"
 
-const links = [
-  { label: "Sahel Intel", href: "/sahel-intelligence", route: true },
-  { label: "Briefings", href: "/briefings", route: true },
-  { label: "Founder", href: "/founder", route: true },
-  { label: "Desk", href: "/desk", route: true },
-  { label: "Products", href: "/products", route: true },
-  { label: "Services", href: "/services", route: true },
-  { label: "Marketing", href: "/marketing", route: true },
-  { label: "Robotics", href: "/robotics", route: true },
-  { label: "Contact", href: "/contact", route: true },
+const groups = [
+  {
+    key: "work" as const,
+    links: [
+      { href: "/services", label: "Services" },
+      { href: "/products", label: "Products" },
+      { href: "/robotics", label: "Robotics" },
+      { href: "/desk", label: "Desk" },
+      { href: "/marketing", label: "Marketing" },
+    ],
+  },
+  {
+    key: "intelligence" as const,
+    links: [
+      { href: "/sahel-intelligence", label: "Sahel Intelligence" },
+      { href: "/mauritania-briefs", label: "Mauritania Briefs" },
+      { href: "/briefings", label: "Briefings" },
+    ],
+  },
+  {
+    key: "company" as const,
+    links: [
+      { href: "/founder", label: "Founder" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
 ]
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { locale } = useLanguage()
+  const copy = homeCopy[locale]
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/75 backdrop-blur-xl">
+      <div className="site-shell flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5">
-          <LogoMark box={40} />
-          <span className="text-lg font-bold tracking-tighter text-foreground font-mono uppercase">
-            AICore Digital
-          </span>
+          <LogoMark box={36} />
+          <span className="font-display text-sm font-bold tracking-tight md:text-base">AICore Digital</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 xl:flex">
-          {links.map((link) =>
-            link.route ? (
-              <Link key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-foreground">
-                {link.label}
-              </Link>
-            ) : (
-              <a key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-foreground">
-                {link.label}
-              </a>
-            )
-          )}
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          {groups.map((group) => (
+            <div key={group.key} className="group relative">
+              <button type="button" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                {copy.nav[group.key]}
+              </button>
+              <div className="invisible absolute left-0 top-full z-50 min-w-[200px] pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="rounded-2xl border border-white/10 bg-background/95 p-2 shadow-2xl">
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="block rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
         </nav>
 
-        <div className="hidden xl:flex items-center gap-3">
+        <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
           <LeadFormDialog>
-            <Button size="default" className="rounded-full px-6 font-semibold">
-              Book a call
-            </Button>
+            <button type="button" className="btn-primary min-h-10 px-4 text-sm">
+              {copy.nav.book}
+            </button>
           </LeadFormDialog>
         </div>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher compact />
           <button
-            className="text-foreground p-2"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            type="button"
+            className="rounded-full p-2 text-foreground"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? copy.nav.closeMenu : copy.nav.openMenu}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="absolute top-full left-0 right-0 border-b border-border bg-background/95 backdrop-blur-lg px-6 py-8 xl:hidden">
-          <nav className="flex flex-col gap-6 text-center">
-            {links.map((link) =>
-              link.route ? (
-                <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="text-lg font-medium text-foreground">
-                  {link.label}
-                </Link>
-              ) : (
-                <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="text-lg font-medium text-foreground">
-                  {link.label}
-                </a>
-              )
-            )}
-            <div className="pt-4 border-t border-border">
-              <LeadFormDialog>
-                <Button size="lg" className="w-full rounded-full">
-                  Book a call
-                </Button>
-              </LeadFormDialog>
-            </div>
+      {mobileOpen ? (
+        <div className="border-t border-white/10 bg-background/95 px-5 py-6 lg:hidden">
+          <nav className="flex flex-col gap-5" aria-label="Mobile">
+            {groups.map((group) => (
+              <div key={group.key}>
+                <p className="eyebrow mb-2">{copy.nav[group.key]}</p>
+                <div className="flex flex-col gap-2">
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="text-base text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <LeadFormDialog>
+              <button type="button" className="btn-primary mt-2 w-full">
+                {copy.nav.book}
+              </button>
+            </LeadFormDialog>
           </nav>
         </div>
-      )}
+      ) : null}
     </header>
   )
 }

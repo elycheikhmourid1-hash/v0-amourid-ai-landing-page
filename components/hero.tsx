@@ -1,102 +1,70 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import { LeadFormDialog } from "@/components/lead-form-dialog"
-import { InteractiveGrid } from "@/components/interactive-grid"
-import { WorkflowAnimation } from "@/components/workflow-animation"
-import { Magnetic } from "@/components/magnetic"
-import { motion } from "motion/react"
-
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
-}
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
-}
+import { HeroRobot } from "@/components/alive/hero-robot"
+import { NetworkField } from "@/components/alive/network-field"
+import { LiveDemoCard } from "@/components/live-demo-card"
+import { useLanguage } from "@/lib/i18n"
+import { homeCopy } from "@/lib/home-copy"
 
 export function Hero() {
+  const { locale } = useLanguage()
+  const copy = homeCopy[locale]
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      <div className="absolute inset-0 z-0 hero-grid" aria-hidden="true" />
-      <div className="absolute inset-0 z-0 hero-glow" aria-hidden="true" />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-transparent via-background/30 to-background" aria-hidden="true" />
-      <div className="absolute inset-0 z-[1]">
-        <InteractiveGrid className="h-full w-full" />
+    <section className="relative overflow-hidden pt-20 md:pt-28">
+      <NetworkField />
+      <div className="noise" />
+      <div className="site-shell relative z-10 pb-12 lg:pb-24">
+        <div className="grid grid-cols-[minmax(0,1fr)_42%] items-start gap-x-3 gap-y-4 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#22d3ee]" />
+              {copy.hero.badge}
+            </p>
+          </div>
+
+          <h1 className="display-title text-[2.05rem] sm:text-5xl lg:col-start-1 lg:text-[4.4rem]">
+            <span className="block text-foreground">{copy.hero.titleA}</span>
+            <span className="mt-1 block bg-gradient-to-r from-fuchsia-300 via-white to-cyan-300 bg-clip-text text-transparent">
+              {copy.hero.titleB}
+            </span>
+          </h1>
+
+          <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1">
+            <HeroRobot />
+            <div className="mt-5 hidden lg:block">
+              <LiveDemoCard copy={copy.demo} />
+            </div>
+          </div>
+
+          <div className="col-span-2 lg:col-span-1 lg:col-start-1">
+            <p className="max-w-xl text-base font-medium text-foreground/90 md:text-lg">{copy.hero.subtitle}</p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">{copy.hero.body}</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <LeadFormDialog>
+                <button type="button" className="btn-primary w-full sm:w-auto">
+                  {copy.hero.book}
+                </button>
+              </LeadFormDialog>
+              <a href="#live-demo" className="btn-ghost w-full sm:w-auto">
+                {copy.hero.demo}
+              </a>
+            </div>
+            <ul className="mt-6 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-5">
+              {copy.hero.proof.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 lg:hidden">
+              <LiveDemoCard copy={copy.demo} />
+            </div>
+          </div>
+        </div>
       </div>
-
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="container relative z-10 mx-auto px-6 text-center"
-      >
-        <motion.div
-          variants={item}
-          className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm font-medium text-foreground mb-8"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-secondary opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-secondary" />
-          </span>
-          AICore Digital LLC · Richmond, Virginia
-        </motion.div>
-
-        <motion.h1
-          variants={item}
-          className="text-5xl md:text-7xl font-black tracking-tighter mb-6 uppercase"
-        >
-          <span className="shimmer">AI that assists.</span>{" "}
-          <span className="text-primary drop-shadow-[0_0_25px_rgba(168,85,247,0.5)]">Humans that decide.</span>
-        </motion.h1>
-
-        <motion.h2
-          variants={item}
-          className="mx-auto max-w-[900px] text-xl md:text-3xl text-foreground font-bold mb-6 text-pretty"
-        >
-          Supervised automation for companies. Instruction tools for institutions.
-        </motion.h2>
-
-        <motion.p
-          variants={item}
-          className="mx-auto max-w-[800px] text-lg md:text-xl text-muted-foreground font-medium mb-10 text-pretty"
-        >
-          We build case desks, routing, and audit logs with a human in the loop. We do not train foundation models on client data. Hosting stays where the client names it.
-        </motion.p>
-
-        <motion.div variants={item} className="mx-auto mb-10 w-full max-w-5xl">
-          <WorkflowAnimation />
-        </motion.div>
-
-        <motion.div
-          variants={item}
-          className="flex flex-col sm:flex-row items-center justify-center gap-6"
-        >
-          <Magnetic>
-            <LeadFormDialog>
-              <Button
-                size="lg"
-                className="tactile h-16 px-10 rounded-full text-xl font-bold text-white bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:via-purple-500 hover:to-cyan-400 shadow-2xl shadow-purple-600/40 border-0"
-              >
-                Book a 30-minute call
-              </Button>
-            </LeadFormDialog>
-          </Magnetic>
-          <Magnetic strength={0.25}>
-            <Button
-              variant="outline"
-              size="lg"
-              className="tactile h-16 px-10 rounded-full text-lg font-semibold text-white border-2 border-cyan-400/50 hover:border-cyan-400 hover:bg-cyan-400/10 backdrop-blur-sm bg-transparent"
-              onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              How we work
-            </Button>
-          </Magnetic>
-        </motion.div>
-      </motion.div>
     </section>
   )
 }

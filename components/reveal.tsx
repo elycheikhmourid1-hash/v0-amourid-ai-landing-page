@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 const directions = {
   up: { y: 28, x: 0 },
@@ -11,10 +11,6 @@ const directions = {
   none: { x: 0, y: 0 },
 }
 
-/**
- * Scroll-reveal wrapper. Animates children in once when they enter the viewport.
- * Uses transform + opacity only (compositor-friendly) for instant, lag-free motion.
- */
 export function Reveal({
   children,
   className,
@@ -26,7 +22,13 @@ export function Reveal({
   delay?: number
   direction?: keyof typeof directions
 }) {
+  const reduce = useReducedMotion()
   const offset = directions[direction]
+
+  if (reduce) {
+    return <div className={className}>{children}</div>
+  }
+
   return (
     <motion.div
       className={className}
