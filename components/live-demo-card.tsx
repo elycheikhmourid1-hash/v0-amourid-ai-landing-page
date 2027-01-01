@@ -19,11 +19,11 @@ export function LiveDemoCard({ copy }: { copy: HomeCopy["demo"] }) {
       <h2 className="mt-3 font-display text-2xl tracking-tight md:text-3xl">{copy.title}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.body}</p>
       <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <label className="sr-only" htmlFor="demo-url">
+        <label className="sr-only" htmlFor="demo-url-card">
           {copy.placeholder}
         </label>
         <input
-          id="demo-url"
+          id="demo-url-card"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder={copy.placeholder}

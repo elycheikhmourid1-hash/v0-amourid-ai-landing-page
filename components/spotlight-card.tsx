@@ -1,10 +1,23 @@
 "use client"
 
-import { useRef, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { prefersReducedMotion } from "@/lib/perf"
 
 export function SpotlightCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return
+    const onTilt = (event: DeviceOrientationEvent) => {
+      const node = ref.current
+      if (!node || event.gamma == null || event.beta == null) return
+      const ry = Math.max(-8, Math.min(8, event.gamma / 4))
+      const rx = Math.max(-8, Math.min(8, (event.beta - 45) / 6))
+      node.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`
+    }
+    window.addEventListener("deviceorientation", onTilt)
+    return () => window.removeEventListener("deviceorientation", onTilt)
+  }, [])
 
   return (
     <div

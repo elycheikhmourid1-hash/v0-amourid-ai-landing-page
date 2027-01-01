@@ -5,6 +5,7 @@ import { LogoMark } from "@/components/logo"
 import { useLanguage } from "@/lib/i18n"
 import { uiCopy } from "@/lib/ui-copy"
 import { STRIPE } from "@/lib/offers"
+import { whatsappUrl, withLang } from "@/lib/with-lang"
 
 export function Footer() {
   const { locale } = useLanguage()
@@ -23,7 +24,7 @@ export function Footer() {
           </a>
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          <Link href="/pricing" className="hover:text-foreground">{copy.footer.pricing}</Link>
+          <Link href={withLang("/pricing", locale)} className="inline-flex min-h-11 items-center hover:text-foreground">{copy.footer.pricing}</Link>
           <Link href="/products" className="hover:text-foreground">{copy.footer.products}</Link>
           <Link href="/mauritania-briefs" className="hover:text-foreground">{copy.footer.mauritania}</Link>
           <Link href="/briefings" className="hover:text-foreground">{copy.footer.briefings}</Link>
@@ -31,7 +32,10 @@ export function Footer() {
           <Link href="/terms" className="hover:text-foreground">{copy.footer.terms}</Link>
         </nav>
       </div>
-      <div className="site-shell mt-6">
+      <div className="site-shell mt-6 flex flex-wrap gap-3">
+        <a href={whatsappUrl(locale)} target="_blank" rel="noopener noreferrer" className="btn-ghost min-h-12">
+          WhatsApp
+        </a>
         <a href={STRIPE.sahelTeam} target="_blank" rel="noopener noreferrer" className="btn-primary">
           Sahel Team — $299/mo
         </a>

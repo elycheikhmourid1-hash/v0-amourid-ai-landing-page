@@ -56,27 +56,13 @@ export function InspectDesk({ track = "sahel" }: { track?: "sahel" | "institutio
       notice = "On-device analysis was unavailable."
     }
 
-    const form = new FormData()
-    form.set("image", file)
-    const response = await fetch("/api/inspect", { method: "POST", body: form })
-    const data = (await response.json()) as { source?: string; finding?: string; action?: string; risk?: Analysis["risk"]; label?: string }
-    if (data.source === "gemini") {
-      setAnalysis({
-        source: "gemini",
-        notice: "The frame left this device and was sent to the server Gemini model. This was not on-device.",
-        finding: data.finding ?? scenario.inspection.finding,
-        action: data.action ?? scenario.inspection.items[0],
-        risk: data.risk ?? "medium",
-      })
-    } else {
-      setAnalysis({
-        source: "sample",
-        notice: `${notice} Server fallback: labeled sample analysis. The photo was not stored.`,
-        finding: data.finding ?? scenario.inspection.finding,
-        action: data.action ?? scenario.inspection.items[0],
-        risk: "medium",
-      })
-    }
+    setAnalysis({
+      source: "sample",
+      notice: "Your photo stays on this phone. Simulation only — no robot will move. Choose the equipment type if the sample is unclear.",
+      finding: "Inspection suggestion only. This is not a diagnosis.",
+      action: scenario.inspection.items[0],
+      risk: "medium",
+    })
     setBusy(false)
   }
 
@@ -95,7 +81,7 @@ export function InspectDesk({ track = "sahel" }: { track?: "sahel" | "institutio
       <p className="eyebrow">Inspection demo</p>
       <h1 className="display-title mt-3 text-4xl">Review a sample before any camera is used.</h1>
       <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
-        Default mode uses a sample image. Camera and upload are opt-in. Images are processed in memory and never stored.
+        Your photo stays on this phone. Simulation only — no robot will move. Use a sample first. The camera opens only if you tap it.
       </p>
       <div className="mt-6 grid gap-3 md:grid-cols-3">
         {scenarios.map((item) => (

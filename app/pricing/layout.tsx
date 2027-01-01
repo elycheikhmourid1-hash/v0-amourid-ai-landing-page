@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Support bot setup is $190. Optional care is $49/month. Custom projects start with a conversation.",
+  description: "Listed offers: free Sahel digest, Mauritania briefs, Sahel Team and Enterprise. The AI customer assistant is a secondary $190 setup.",
   alternates: {
     canonical: "https://aicoredigital.com/pricing",
     languages: {

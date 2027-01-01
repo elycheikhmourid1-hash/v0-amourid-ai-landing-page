@@ -248,7 +248,7 @@ const en = {
   "founder.badge": "Meet the Founder",
   "founder.name": "Ely Cheikh Mourid",
   "founder.title": "Founder & CEO of AICore Digital",
-  "founder.subtitle": "Former First Lieutenant — 1st Parachute Commando Battalion, Mauritania",
+  "founder.subtitle": "Founder and CEO, AICore Digital LLC",
   "founder.training": "Military Communications Training at École de Transmission, Rennes, France",
   "founder.education": "International Education in China",
   "founder.languages": "Arabic, French, English",

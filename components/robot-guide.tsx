@@ -128,7 +128,7 @@ export function RobotGuide() {
 
   return (
     <>
-      <button type="button" className="fixed top-[7.4rem] start-3 z-[70] rounded-full border border-white/15 bg-background/90 px-3 py-2 text-xs" onClick={toggle}>
+      <button type="button" className="fixed bottom-20 start-3 z-[70] min-h-11 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900" onClick={toggle}>
         {hidden ? showLabel[locale] : hideLabel[locale]}
       </button>
       {hidden || !ready ? null : (

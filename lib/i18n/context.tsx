@@ -16,21 +16,18 @@ const LanguageContext = createContext<LanguageContextType | null>(null)
 
 const STORAGE_KEY = "aicore-locale"
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale)
-  const [mounted, setMounted] = useState(false)
+export function LanguageProvider({ children, initialLocale = defaultLocale }: { children: ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale)
+  const [mounted, setMounted] = useState(true)
 
-  // Load saved locale from localStorage on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const fromUrl = params.get("lang") as Locale | null
-    const saved = localStorage.getItem(STORAGE_KEY) as Locale | null
-    const next = fromUrl && ["en", "ar", "fr"].includes(fromUrl) ? fromUrl : saved
-    if (next && ["en", "ar", "fr"].includes(next)) {
-      setLocaleState(next)
+    if (fromUrl && ["en", "ar", "fr"].includes(fromUrl) && fromUrl !== locale) {
+      setLocaleState(fromUrl)
     }
     setMounted(true)
-  }, [])
+  }, [locale])
 
   // Update document direction and lang when locale changes
   useEffect(() => {
@@ -58,11 +55,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Prevent hydration mismatch by rendering with default locale until mounted
   const value: LanguageContextType = {
-    locale: mounted ? locale : defaultLocale,
+    locale,
     setLocale,
     t,
-    isRtl: mounted ? rtl : false,
-    dir: mounted && rtl ? "rtl" : "ltr",
+    isRtl: rtl,
+    dir: rtl ? "rtl" : "ltr",
   }
 
   return (

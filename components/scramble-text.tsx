@@ -9,7 +9,7 @@ export function ScrambleText({ text, className = "" }: { text: string; className
   const [shown, setShown] = useState(text)
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || /[^\u0000-\u007f]/.test(text)) {
       setShown(text)
       return
     }

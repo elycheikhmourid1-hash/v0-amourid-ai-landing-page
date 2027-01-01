@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
+import type { Locale } from '@/lib/i18n/config'
 import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Space_Grotesk, Syne } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -105,19 +107,30 @@ const organizationJsonLd = {
   sameAs: ['https://www.linkedin.com/in/ely-cheikh-mourid-7150b12b2'],
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const headerStore = await headers()
+  const raw = headerStore.get('x-locale')
+  const locale: Locale = raw === 'ar' || raw === 'fr' ? raw : 'en'
+  const pathname = headerStore.get('x-pathname') || '/'
+  const skip = locale === 'ar' ? 'تخطَّ إلى المحتوى' : locale === 'fr' ? 'Aller au contenu' : 'Skip to content'
   return (
-    <html lang="en" className={`${plex.variable} ${plexArabic.variable} ${spaceGrotesk.variable} ${syne.variable}`}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`${plex.variable} ${plexArabic.variable} ${spaceGrotesk.variable} ${syne.variable}`}>
+      <head>
+        <link rel="alternate" hrefLang="en" href={`https://aicoredigital.com/en${pathname === '/' ? '' : pathname}`} />
+        <link rel="alternate" hrefLang="fr" href={`https://aicoredigital.com/fr${pathname === '/' ? '' : pathname}`} />
+        <link rel="alternate" hrefLang="ar" href={`https://aicoredigital.com/ar${pathname === '/' ? '' : pathname}`} />
+        <link rel="alternate" hrefLang="x-default" href={`https://aicoredigital.com${pathname === '/' ? '' : pathname}`} />
+      </head>
       <body className="font-sans antialiased">
         <a className="skip-link" href="#content">
-          Skip to content
+          {skip}
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
-        <LanguageProvider>
+        <LanguageProvider initialLocale={locale}>
           <div id="content" className="pb-24">{children}</div>
           <ViewTransitions />
           <SiteWidgets />

@@ -5,7 +5,9 @@ import { downloadChain, readChain, verifyChain, type AuditEntry } from "@/lib/au
 
 export function AuditPanel() {
   const [chain, setChain] = useState<AuditEntry[]>([])
-  const [status, setStatus] = useState("Not verified yet.")
+  const [status, setStatus] = useState("Not checked yet.")
+  const [changedAt, setChangedAt] = useState<number | null>(null)
+  const [checked, setChecked] = useState(false)
 
   useEffect(() => {
     const sync = () => setChain(readChain())
@@ -17,17 +19,17 @@ export function AuditPanel() {
   return (
     <section data-guide="audit" className="section-pad pt-0">
       <div className="site-shell rounded-3xl border border-white/10 p-6">
-        <p className="eyebrow">Tamper-evident demo log</p>
-        <h2 className="display-title mt-3 text-3xl">Each demo decision is chained in this browser.</h2>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-          SHA-256 links each entry to the one before it. This is a demonstration log. It is not a certification.
+        <p className="eyebrow">Decision history</p>
+        <h2 className="display-title mt-3 text-3xl">Each decision is linked to the one before it.</h2>
+        <p className="mt-3 max-w-2xl text-sm text-slate-600">
+          Demo history stored on this device. Later changes can be detected.
         </p>
-        <ol className="mt-5 max-h-56 space-y-2 overflow-auto font-mono text-xs text-cyan-50">
-          {chain.length === 0 ? <li>No demo decisions yet.</li> : null}
+        <ol className="mt-5 max-h-56 space-y-2 overflow-auto text-sm text-slate-800">
+          {chain.length === 0 ? <li>No decisions yet. Approve or reject a demo action to start.</li> : null}
           {chain.map((entry) => (
-            <li key={entry.hash}>
+            <li key={entry.hash} className={`rounded-xl border p-2 ${changedAt !== null && entry.index >= changedAt ? "border-amber-400 bg-amber-50" : checked ? "border-emerald-400 bg-emerald-50" : "border-slate-200"}`}>
               #{entry.index} {entry.kind} · {entry.decision} · {entry.action}
-              <span className="block text-white/40">{entry.hash.slice(0, 16)}…</span>
+              <span className="block font-mono text-xs text-slate-500">{entry.hash.slice(0, 16)}…</span>
             </li>
           ))}
         </ol>
@@ -37,16 +39,42 @@ export function AuditPanel() {
             className="btn-primary"
             onClick={async () => {
               const result = await verifyChain()
-              setStatus(result.ok ? "Chain intact" : `Break at entry ${result.brokenAt}: ${result.reason}`)
+              setChecked(result.ok)
+              setStatus(result.ok ? "No changes detected" : `Change detected at entry ${result.brokenAt}`)
             }}
           >
-            Verify
+            Check this history
           </button>
           <button type="button" className="btn-ghost" onClick={downloadChain}>
-            Download JSON
+            Download
+          </button>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => {
+              if (!chain.length) return
+              setChangedAt(0)
+              setChecked(false)
+              setStatus("Demo change detected at entry 0.")
+            }}
+          >
+            Try changing a demo entry
+          </button>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => {
+              localStorage.removeItem("aicore-audit-chain")
+              setChain([])
+              setChangedAt(null)
+              setChecked(false)
+              setStatus("No decisions yet.")
+            }}
+          >
+            Clear
           </button>
         </div>
-        <p className="mt-3 text-sm text-cyan-100" role="status">
+        <p className="mt-3 text-sm text-slate-700" role="status">
           {status}
         </p>
       </div>

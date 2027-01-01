@@ -35,37 +35,28 @@ export function Concierge() {
   async function ask(text: string) {
     const local = answerFromSite(text, locale, copy.conciergeFallback)
     setAnswer(local.text)
+    setRuntime(locale === "ar" ? "إجابات من معلومات خدماتنا." : locale === "fr" ? "Réponses tirées de nos informations de service." : "Answers from our service information.")
     speak(local.text)
+  }
+
+  async function askOnDevice() {
+    if (locale === "ar" || window.innerWidth < 900) return
+    setRuntime(locale === "fr" ? "Préparation de la réponse…" : "Preparing your answer…")
+    const timeout = new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 10000))
     try {
-      const device = await promptOnDevice(
-        `Answer only from this site. No invented clients or prices beyond listed offers. Language: ${locale}. Question: ${text}`,
-      )
+      const device = await Promise.race([
+        promptOnDevice(`Answer only from this site. Language: ${locale}. Question: ${query}`),
+        timeout,
+      ])
       if (device) {
         setAnswer(device)
-        setRuntime("Runs on your device — your data never left it")
-        speak(device)
+        setRuntime("Answering on this device.")
         return
       }
     } catch {
-      // Fall through to the server.
+      // Curated answer stays on screen.
     }
-    try {
-      const response = await fetch("/api/concierge", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: text, locale }),
-      })
-      if (response.ok) {
-        const data = (await response.json()) as { text?: string; source?: string }
-        if (data.text) {
-          setAnswer(data.text)
-          setRuntime(data.source === "llm" ? "Server fallback: configured model. This answer was not produced on your device." : "Server fallback: site answers. This answer was not produced on your device.")
-          speak(data.text)
-        }
-      }
-    } catch {
-      setRuntime("Server fallback: site answers. This answer was not produced on your device.")
-    }
+    setRuntime(locale === "fr" ? "Réponses tirées de nos informations de service." : "Answers from our service information.")
   }
 
   async function onSubmit(event: FormEvent) {
@@ -95,10 +86,22 @@ export function Concierge() {
   return (
     <div className="fixed bottom-4 end-4 z-[60]">
       {open ? (
-        <div className="mb-3 w-[min(92vw,22rem)] rounded-2xl border border-white/10 bg-background/95 p-4 shadow-2xl backdrop-blur-xl">
-          <p className="text-sm font-semibold">{copy.concierge}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{answer}</p>
-          {runtime ? <p className="mt-2 text-xs text-cyan-100">{runtime}</p> : null}
+        <div className="fixed inset-x-0 bottom-0 z-[60] max-h-[80vh] overflow-auto rounded-t-3xl border border-slate-300 bg-white p-4 shadow-2xl md:absolute md:inset-auto md:bottom-16 md:end-0 md:w-[22rem] md:rounded-2xl">
+          <p className="text-sm font-semibold">How can we help your business?</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {["What does $190 include?", "Is the robot demo real?", "What is Sahel Intelligence?"].map((chip) => (
+              <button key={chip} type="button" className="min-h-11 rounded-full border border-slate-300 px-3 text-sm" onClick={() => void ask(chip)}>
+                {chip}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700">{answer}</p>
+          {runtime ? <p className="mt-2 text-xs text-slate-600">{runtime}</p> : null}
+          {locale !== "ar" ? (
+            <button type="button" className="btn-ghost mt-3 w-full" onClick={() => void askOnDevice()}>
+              Use on-device answers
+            </button>
+          ) : null}
           {voiceNote ? <p className="mt-2 text-xs text-cyan-200">{voiceNote}</p> : null}
           <form onSubmit={onSubmit} className="mt-3 flex gap-2">
             <input

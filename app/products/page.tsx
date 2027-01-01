@@ -120,6 +120,20 @@ export default function ProductsPage() {
             </p>
           </div>
 
+          <div className="mb-10 grid gap-4 md:grid-cols-2">
+            {[
+              ["ProofLayer", "https://prooflayer.apps.grok.bot", "/products/prooflayer.png"],
+              ["Nouakchott Direct", "https://nouakchott-direct.apps.grok.bot", "/products/nouakchott.png"],
+              ["ShelfCheck", "https://shelfcheck-va.vercel.app", "/products/shelfcheck.png"],
+              ["ConsensusGuard", "https://consensusguard.vercel.app", "/products/consensusguard.png"],
+              ["BioNeMo lab planner", "https://bionemo-lab-planner.vercel.app", "/products/bionemo.png"],
+            ].map(([name, href, image]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="overflow-hidden rounded-2xl border border-slate-300 bg-white">
+                <img src={image} alt="" className="h-40 w-full object-cover object-top" />
+                <span className="block p-4 font-medium">{name}</span>
+              </a>
+            ))}
+          </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <article key={product.name} className="flex h-full flex-col rounded-2xl glass p-8">

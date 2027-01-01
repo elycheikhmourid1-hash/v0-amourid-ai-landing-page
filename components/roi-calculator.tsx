@@ -15,7 +15,7 @@ export function RoiCalculator({ copy }: { copy: UiCopy }) {
 
   return (
     <div className="surface rounded-3xl p-6">
-      <p className="eyebrow">Estimate</p>
+      <p className="eyebrow">Illustrative estimate</p>
       <h2 className="display-title mt-3 text-3xl">{copy.roiTitle}</h2>
       <p className="mt-3 max-w-xl text-sm text-muted-foreground">{copy.roiBody}</p>
       <div className="mt-6 grid gap-4 md:grid-cols-3">

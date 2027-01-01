@@ -4,11 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Dark cosmic theme as default */
-  --background: oklch(0.14 0.025 280);
-  --foreground: oklch(0.95 0.01 280);
-  --card: oklch(0.18 0.025 280);
-  --card-foreground: oklch(0.95 0.01 280);
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
   --popover: oklch(0.12 0.02 280);
   --popover-foreground: oklch(0.95 0.01 280);
   /* Vibrant brand purple */
@@ -16,8 +15,8 @@
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.15 0.02 280);
   --secondary-foreground: oklch(0.95 0.01 280);
-  --muted: oklch(0.18 0.02 280);
-  --muted-foreground: oklch(0.82 0.02 280);
+  --muted: #f0f9ff;
+  --muted-foreground: #475569;
   /* Purple accent */
   --accent: oklch(0.60 0.25 300);
   --accent-foreground: oklch(0.98 0 0);
@@ -25,8 +24,8 @@
   --accent-secondary: oklch(0.70 0.15 200);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.22 0.03 280);
-  --input: oklch(0.15 0.02 280);
+  --border: #cbd5e1;
+  --input: #ffffff;
   --ring: oklch(0.60 0.25 300);
   --chart-1: oklch(0.60 0.25 300);
   --chart-2: oklch(0.70 0.15 200);
@@ -45,8 +44,8 @@
 }
 
 .dark {
-  --background: oklch(0.14 0.025 280);
-  --foreground: oklch(0.95 0.01 280);
+  --background: #ffffff;
+  --foreground: #0f172a;
   --card: oklch(0.18 0.025 280);
   --card-foreground: oklch(0.95 0.01 280);
   --popover: oklch(0.12 0.02 280);
@@ -136,10 +135,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(1200px 600px at 10% -10%, rgba(168, 85, 247, 0.12), transparent 55%),
-      radial-gradient(900px 500px at 100% 0%, rgba(34, 211, 238, 0.08), transparent 50%);
-    background-attachment: fixed;
+    color-scheme: light;
+    background-image: none;
   }
   ::selection {
     background: rgba(168, 85, 247, 0.35);
@@ -530,7 +527,7 @@ html[dir="rtl"] .no-flip {
   border-radius: 9999px;
   font-weight: 650;
   color: white;
-  background: linear-gradient(90deg, #c026d3 0%, #7c3aed 48%, #0891b2 100%);
+  background: #6d28d9;
   box-shadow: 0 12px 40px -16px rgba(168, 85, 247, 0.8);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
@@ -737,4 +734,23 @@ html[data-light="globe"] .god-ray-a { opacity: 0.22; }
 @media print {
   header, footer, .announce-bar, .no-print, button { display: none !important; }
   .mission-print { display: block; }
+}
+
+.section-light { background: #ffffff; color: #0f172a; }
+.section-sky { background: #f0f9ff; color: #0f172a; }
+.section-warm { background: #fff7ed; color: #0f172a; }
+.hero-night { background: #1e1b4b; color: #f8fafc; }
+.hero-night .text-muted-foreground { color: #e2e8f0; }
+.hero-night .btn-ghost { color: #ffffff; border-color: rgba(255,255,255,0.45); }
+.surface, .border-white\/10, .border-white\/15 { border-color: #cbd5e1; }
+.bg-black\/30, .bg-black\/40 { background: #f8fafc; color: #0f172a; }
+.btn-ghost { min-height: 2.75rem; border-color: #cbd5e1; color: #0f172a; }
+input, textarea, select { min-height: 48px; font-size: 1rem; }
+button, a.btn-primary, a.btn-ghost { min-height: 44px; }
+html[dir="rtl"] .directional-arrow { transform: scaleX(-1); }
+html[lang="ar"] .eyebrow { letter-spacing: normal; text-transform: none; }
+html[lang="ar"] body { line-height: 1.7; }
+.section-pad { padding-block: 2.5rem; }
+@media (min-width: 768px) {
+  .section-pad { padding-block: 3.5rem; }
 }

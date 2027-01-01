@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 
 export const ROBOTICS_3D_URL = "https://elycheikhmourid1-hash.github.io/robots/3d/"
 export const ROBOTICS_2D_URL = "https://elycheikhmourid1-hash.github.io/robots/"
-export const ROBOTICS_WHATSAPP_URL = "https://wa.me/18044853384"
+export const ROBOTICS_WHATSAPP_URL = "https://wa.me/18044853384?text=Hello%2C%20I%27d%20like%20to%20discuss%20a%20Robotics%20Ops%20pilot."
 export const ROBOTICS_BADGE = "SIMULATION / عرض تجريبي"
 
 type RoboticsCopy = {
@@ -192,6 +192,7 @@ export function RoboticsOps() {
 
 export function RoboticsEmbed() {
   const text = useRoboticsCopy()
+  const { locale } = useLanguage()
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -206,6 +207,9 @@ export function RoboticsEmbed() {
 
   return (
     <div className="mt-8">
+      <p className="mb-3 text-sm font-medium text-slate-800">
+        {locale === "ar" ? "محاكاة · بيانات تجريبية" : locale === "fr" ? "Simulation · Données de démonstration" : "Simulation · Demo data"}
+      </p>
       <div className="surface relative overflow-hidden rounded-3xl">
         {!loaded ? (
           <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_30%,rgba(34,211,238,0.12),transparent_50%)] px-6 py-16 text-center md:min-h-[480px]">
@@ -218,11 +222,11 @@ export function RoboticsEmbed() {
         ) : (
           <iframe
             id="robotics-3d-frame"
-            src={ROBOTICS_3D_URL}
+            src={`${ROBOTICS_3D_URL}?embed=1&lang=${locale}`}
             title={text.iframeTitle}
             allow="fullscreen; camera"
             loading="lazy"
-            className="h-[70vh] min-h-[420px] w-full bg-background"
+            className="h-[min(75svh,640px)] min-h-[420px] w-full bg-white"
             onError={() => setFailed(true)}
           />
         )}
