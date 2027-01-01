@@ -120,11 +120,7 @@ export default function ProductsPage() {
             </p>
           </div>
 
-          <p className="mb-12 rounded-2xl glass px-6 py-4 text-sm font-medium leading-relaxed text-foreground sm:text-base">
-            The system flags and drafts; a human always decides, with an audit log.
-          </p>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <article key={product.name} className="flex h-full flex-col rounded-2xl glass p-8">
                 <div className="mb-4 flex items-start justify-between gap-4">

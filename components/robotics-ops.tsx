@@ -2,9 +2,6 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, MessageCircle } from "lucide-react"
-import { LogoMark } from "@/components/logo"
-import { LanguageSwitcher } from "@/components/language-switcher"
 import { Reveal } from "@/components/reveal"
 import { FleetMap } from "@/components/alive/fleet-map"
 import { TypingAudit } from "@/components/alive/approval-console"
@@ -165,15 +162,6 @@ export function RoboticsActions({ align = "start" }: { align?: "start" | "center
       </a>
       <a href={ROBOTICS_2D_URL} target="_blank" rel="noopener" className="btn-ghost">
         {text.open2d}
-      </a>
-      <a
-        href={ROBOTICS_WHATSAPP_URL}
-        target="_blank"
-        rel="noopener"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-      >
-        <MessageCircle className="h-4 w-4" />
-        {text.whatsapp}
       </a>
     </div>
   )

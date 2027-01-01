@@ -92,7 +92,7 @@ export default function SahelIntelligencePage() {
       <Navbar />
 
       {/* ================= CINEMATIC HERO ================= */}
-      <section className="relative z-10 overflow-hidden px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
+      <section className="relative z-10 overflow-hidden px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-[560px] w-[980px] -translate-x-1/2 rounded-full bg-gradient-to-r from-fuchsia-600/25 via-purple-600/20 to-cyan-500/25 blur-[130px] motion-reduce:animate-none animate-pulse" />
           <div className="absolute right-[10%] top-[24%] h-[320px] w-[400px] rounded-full bg-[#e2c77a]/15 blur-[120px]" />
@@ -113,20 +113,15 @@ export default function SahelIntelligencePage() {
             Sahel Intelligence · 5 Countries · Private Sector Only
           </div>
 
-          <h1 className="text-balance font-mono text-4xl font-black tracking-tight sm:text-6xl lg:text-[4.5rem] lg:leading-[1.04]">
+          <h1 className="display-title text-4xl sm:text-6xl">
             West Africa moves fast.{" "}
             <span className="bg-gradient-to-r from-fuchsia-400 via-[#e2c77a] to-cyan-300 bg-clip-text text-transparent">
               Know first.
             </span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-3xl text-pretty text-lg leading-relaxed text-slate-300 sm:text-xl">
-            AI-monitored, analyst-verified weekly market intelligence covering{" "}
-            <strong className="font-semibold text-foreground">
-              Mauritania, Senegal, Mali, Guinea, and Côte d&apos;Ivoire
-            </strong>{" "}
-            — built in English for foreign private companies in mining, energy, construction,
-            telecom, and agri-food.
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300">
+            Weekly notes on five West African markets. A person verifies every item.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
