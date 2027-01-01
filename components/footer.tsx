@@ -22,6 +22,9 @@ export function Footer() {
             <a href="/briefings" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Briefings
             </a>
+            <a href="/sahel-intelligence" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Sahel Intelligence
+            </a>
             <a href="/mauritania-briefs" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Mauritania Briefs
             </a>

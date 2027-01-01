@@ -9,6 +9,8 @@ const routes: Array<{
 }> = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/briefings", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/sahel-intelligence", priority: 0.95, changeFrequency: "weekly" },
+  { path: "/sahel-intelligence/issue-1", priority: 0.85, changeFrequency: "monthly" },
   { path: "/mauritania-briefs", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/products", priority: 0.8, changeFrequency: "monthly" },
