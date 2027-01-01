@@ -27,7 +27,7 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pb-20 pt-28">
+      <main className="pb-20 pt-8">
         <div className="site-shell">
           <p className="eyebrow">Services</p>
           <h1 className="display-title mt-3 text-4xl md:text-5xl">Work a person approves.</h1>

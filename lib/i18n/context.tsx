@@ -16,18 +16,18 @@ const LanguageContext = createContext<LanguageContextType | null>(null)
 
 const STORAGE_KEY = "aicore-locale"
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale)
-  const [mounted, setMounted] = useState(false)
+export function LanguageProvider({ children, initialLocale = defaultLocale }: { children: ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale)
+  const [mounted, setMounted] = useState(true)
 
-  // Load saved locale from localStorage on mount
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Locale | null
-    if (saved && ["en", "ar", "fr"].includes(saved)) {
-      setLocaleState(saved)
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = params.get("lang") as Locale | null
+    if (fromUrl && ["en", "ar", "fr"].includes(fromUrl) && fromUrl !== locale) {
+      setLocaleState(fromUrl)
     }
     setMounted(true)
-  }, [])
+  }, [locale])
 
   // Update document direction and lang when locale changes
   useEffect(() => {
@@ -40,6 +40,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale)
     localStorage.setItem(STORAGE_KEY, newLocale)
+    document.cookie = `aicore-locale=${newLocale}; path=/; max-age=31536000; samesite=lax`
+    const url = new URL(window.location.href)
+    url.searchParams.set("lang", newLocale)
+    window.history.replaceState({}, "", url)
   }, [])
 
   const t = useCallback(
@@ -51,11 +55,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Prevent hydration mismatch by rendering with default locale until mounted
   const value: LanguageContextType = {
-    locale: mounted ? locale : defaultLocale,
+    locale,
     setLocale,
     t,
-    isRtl: mounted ? rtl : false,
-    dir: mounted && rtl ? "rtl" : "ltr",
+    isRtl: rtl,
+    dir: rtl ? "rtl" : "ltr",
   }
 
   return (

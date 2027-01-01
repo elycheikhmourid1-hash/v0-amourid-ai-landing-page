@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { ROBOTICS_2D_URL, ROBOTICS_3D_URL } from "@/components/robotics-ops"
 
 export const metadata: Metadata = {
-  title: "Products | AICore Digital",
+  title: "Products",
   description:
     "AICore Digital is a software product company. Robotics Ops, Mawid, Marchés Monitor, Tadqiq, and Smart Contact. The system flags and drafts; a human always decides, with an audit log.",
 }
@@ -110,7 +110,7 @@ export default function ProductsPage() {
   return (
     <main>
       <Navbar />
-      <section className="px-5 pb-20 pt-28">
+      <section className="px-5 pb-20 pt-8">
         <div className="site-shell">
           <div className="mb-10 max-w-2xl">
             <p className="eyebrow">Products</p>
@@ -120,6 +120,20 @@ export default function ProductsPage() {
             </p>
           </div>
 
+          <div className="mb-10 grid gap-4 md:grid-cols-2">
+            {[
+              ["ProofLayer", "https://prooflayer.apps.grok.bot", "/products/prooflayer.png"],
+              ["Nouakchott Direct", "https://nouakchott-direct.apps.grok.bot", "/products/nouakchott.png"],
+              ["ShelfCheck", "https://shelfcheck-va.vercel.app", "/products/shelfcheck.png"],
+              ["ConsensusGuard", "https://consensusguard.vercel.app", "/products/consensusguard.png"],
+              ["BioNeMo lab planner", "https://bionemo-lab-planner.vercel.app", "/products/bionemo.png"],
+            ].map(([name, href, image]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="overflow-hidden rounded-2xl border border-slate-300 bg-white">
+                <img src={image} alt="" className="h-40 w-full object-cover object-top" />
+                <span className="block p-4 font-medium">{name}</span>
+              </a>
+            ))}
+          </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
               <article key={product.name} className="flex h-full flex-col rounded-2xl glass p-8">

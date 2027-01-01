@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Terms of Use | AICore Digital",
+  title: "Terms of Use",
   description:
     "Terms of use for the AICore Digital LLC website. Information on the site is general. Paid work starts only with a written statement of work.",
 }
@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <main>
       <Navbar />
-      <article className="mx-auto max-w-3xl px-5 pb-16 pt-28">
+      <article className="mx-auto max-w-3xl px-5 pb-16 pt-10">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">Legal</p>
         <h1 className="text-3xl font-bold tracking-tight">Terms of Use</h1>
         <p className="mt-2 text-sm text-muted-foreground">Last updated: September 19, 2026</p>

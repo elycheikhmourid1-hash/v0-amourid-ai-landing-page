@@ -78,7 +78,7 @@ const content = {
     founderEyebrow: "Principal & Entity",
     founderName: "Ely Cheikh Mourid — Founder, AICore Digital LLC",
     founderBio:
-      "Based in Richmond, Virginia, USA (2927 Williamsburg Road, Henrico, VA 23231). Former Information Systems and Transmissions Officer in the Mauritanian Armed Forces (including service with the 1st Parachute Commando Battalion) and graduate of the École militaire des transmissions in Rennes, France. Trilingual in Arabic, French, and English.",
+      "Based in Richmond, Virginia, USA (2927 Williamsburg Road, Henrico, VA 23231). Founder and CEO of AICore Digital LLC. Trilingual in Arabic, French, and English.",
     founderNote:
       "Direct principal execution from Virginia, USA — no unverified intermediaries and no inflated claims.",
     bottomCtaTitle: "Ready to evaluate a Mauritania or West Africa corridor?",
@@ -149,7 +149,7 @@ const content = {
     founderEyebrow: "المؤسس والكيان القانوني",
     founderName: "اعل الشيخ مريد — مؤسس ومدير AICore Digital LLC",
     founderBio:
-      "مقيم في ريتشموند بولاية فرجينيا الأمريكية (2927 Williamsburg Road, Henrico, VA 23231). ضابط سابق في نظم المعلومات والاتصالات بالجيش الموريتاني (بما في ذلك الخدمة في الكتيبة الأولى للمظليين المغاوير)، وخريج المدرسة العسكرية للاتصالات في مدينة رين بفرنسا. يتقن العربية والفرنسية والإنجليزية.",
+      "مقيم في ريتشموند بولاية فرجينيا الأمريكية (2927 Williamsburg Road, Henrico, VA 23231). مؤسس ومدير AICore Digital LLC. يتقن العربية والفرنسية والإنجليزية.",
     founderNote:
       "تنفيذ مباشر من فرجينيا بالولايات المتحدة بشفافية قانونية كاملة ودون وسطاء غير موثّقين.",
     bottomCtaTitle: "هل تدرسون التوسع أو التوريد في موريتانيا وغرب أفريقيا؟",
@@ -171,7 +171,7 @@ export default function BriefingsPage() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <div dir={isRtl ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-6 pt-28 pb-20">
+      <div dir={isRtl ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-6 pt-8 pb-20">
         <div className="mb-8 flex flex-col gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="eyebrow">{t.eyebrow}</p>
           <div className="inline-flex rounded-full border border-border bg-secondary/60 p-1">

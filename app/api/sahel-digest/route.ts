@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { insertLead } from "@/lib/db"
 import { saveLead } from "@/lib/leads"
+import { clientIp, rateLimited } from "@/lib/rate-limit"
 
 const NOTIFY_EMAIL = "elycheikhmourid1@gmail.com"
 
@@ -13,6 +14,9 @@ function getResend(): Resend | null {
 
 export async function POST(request: Request) {
   try {
+    if (rateLimited(`digest:${clientIp(request)}`, 6, 10 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests." }, { status: 429 })
+    }
     const body = await request.json()
     const name = String(body.name ?? "").trim()
     const email = String(body.email ?? "").trim()

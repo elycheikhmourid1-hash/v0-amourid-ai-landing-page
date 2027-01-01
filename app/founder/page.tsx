@@ -29,7 +29,7 @@ export default function FounderPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="mx-auto max-w-3xl px-5 pb-16 pt-28">
+      <main className="mx-auto max-w-3xl px-5 pb-16 pt-8">
         <motion.div variants={container} initial="hidden" animate="show" className="space-y-14">
           <motion.section variants={item}>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Founder</p>
@@ -38,8 +38,7 @@ export default function FounderPage() {
               Founder and Chief Executive Officer, AICore Digital LLC, Richmond, Virginia.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Former information systems and transmissions officer in the Mauritanian armed forces.
-              Graduate of the École militaire des transmissions, Rennes, France.
+              Founder and CEO of AICore Digital LLC, Virginia. Works in Arabic, French, and English.
             </p>
 
             <dl className="mt-8 grid gap-3 text-sm sm:grid-cols-2">
@@ -60,8 +59,8 @@ export default function FounderPage() {
               <div className="flex items-center gap-3 rounded-lg border border-border px-4 py-3">
                 <GraduationCap className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <div>
-                  <dt className="text-xs text-muted-foreground">Training</dt>
-                  <dd>École militaire des transmissions, Rennes</dd>
+                  <dt className="text-xs text-muted-foreground">Role</dt>
+                  <dd>Founder and CEO</dd>
                 </div>
               </div>
               <div className="flex items-center gap-3 rounded-lg border border-border px-4 py-3">
@@ -96,7 +95,7 @@ export default function FounderPage() {
           <motion.section variants={item} className="space-y-4 border-t border-border pt-10">
             <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Service</h2>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Officer of the Mauritanian armed forces, including service with the 1st Parachute Commando Battalion, with a specialty in information systems and transmissions. The company is not a military contractor. That background is communications work, listed here as biography.
+              The company builds supervised systems. A named person records each decision.
             </p>
           </motion.section>
 
@@ -108,6 +107,13 @@ export default function FounderPage() {
             <p className="flex items-start gap-2 text-sm text-muted-foreground">
               <Radio className="mt-0.5 h-4 w-4 shrink-0" />
               Founder-led. No invented testimonials.
+            </p>
+          </motion.section>
+
+          <motion.section variants={item} className="space-y-4 border-t border-border pt-10">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Data</h2>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              AICore Digital LLC collects contact details you send. We do not sell personal information. Client files are processed only under a written instruction and are not used to train foundation models.
             </p>
           </motion.section>
 

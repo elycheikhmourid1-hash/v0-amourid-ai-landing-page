@@ -1,34 +1,58 @@
 "use client"
 
-import { LeadFormDialog } from "@/components/lead-form-dialog"
-import { HeroRobot } from "@/components/alive/hero-robot"
+import Link from "next/link"
+import { CommandOps } from "@/components/command-ops"
+import { RobotPoster } from "@/components/alive/robot-poster"
+import { useLanguage } from "@/lib/i18n"
+import { previewUrl, withLang } from "@/lib/with-lang"
+
+const copy = {
+  en: {
+    title: "Your customers get answers. You approve what gets sent.",
+    sub: "Custom AI customer support in Arabic, French and English.",
+    primary: "Try my chatbot preview",
+    secondary: "Book a briefing",
+  },
+  fr: {
+    title: "Vos clients reçoivent une réponse. Vous approuvez ce qui part.",
+    sub: "Un support client IA en arabe, français et anglais.",
+    primary: "Essayer l’aperçu",
+    secondary: "Réserver un briefing",
+  },
+  ar: {
+    title: "عملاؤك يحصلون على جواب. وأنت توافق على ما يُرسل.",
+    sub: "دعم عملاء بالذكاء الاصطناعي بالعربية والفرنسية والإنجليزية.",
+    primary: "جرّب معاينة المحادثة",
+    secondary: "احجز إحاطة",
+  },
+}
 
 export function Hero() {
+  const { locale } = useLanguage()
+  const text = copy[locale]
   return (
-    <section className="relative overflow-hidden pt-24 md:pt-28">
-      <div className="site-shell grid items-center gap-10 pb-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-16">
+    <section className="hero-night relative overflow-hidden">
+      <div className="site-shell grid items-center gap-6 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-12">
         <div>
-          <p className="text-sm text-muted-foreground">AICore Digital LLC · Virginia</p>
-          <h1 className="display-title mt-5 text-[2.4rem] sm:text-6xl lg:text-[4.25rem]">
-            AI that assists.
-            <span className="mt-1 block text-fuchsia-200">Humans that decide.</span>
-          </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-            Supervised automation. A person records every decision.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <LeadFormDialog>
-              <button type="button" className="btn-primary w-full sm:w-auto">
-                Book a call
-              </button>
-            </LeadFormDialog>
-            <a href="https://chatbot-preview.apps.grok.bot" target="_blank" rel="noopener noreferrer" className="btn-ghost w-full sm:w-auto">
-              Try the live demo
+          <p className="text-sm text-cyan-100">AICore Digital LLC · <bdi>Virginia</bdi></p>
+          <h1 className="display-title mt-4 text-[2rem] text-white sm:text-5xl">{text.title}</h1>
+          <p className="mt-4 max-w-xl text-base text-slate-200">{text.sub}</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href={previewUrl("", locale)} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              {text.primary}
             </a>
+            <Link href={withLang("/contact", locale)} className="btn-ghost border-white/30 text-white">
+              {text.secondary}
+            </Link>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[280px] lg:max-w-[380px]">
-          <HeroRobot />
+        <div className="grid gap-3">
+          <div id="hero-robot-slot" className="relative mx-auto aspect-[4/5] w-full max-w-[180px] overflow-hidden rounded-[1.4rem] border border-white/20 bg-[#2e1065] lg:max-w-[280px]">
+            <RobotPoster />
+          </div>
+          <div className="hidden lg:block">
+            <CommandOps />
+          </div>
         </div>
       </div>
     </section>

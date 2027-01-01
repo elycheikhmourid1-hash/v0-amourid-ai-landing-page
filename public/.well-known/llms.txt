@@ -1,0 +1,4 @@
+# AICore Digital LLC
+
+See https://aicoredigital.com/llms.txt for the agent guide and tool list.
+See https://aicoredigital.com/.well-known/webmcp.json for the WebMCP tool descriptions.

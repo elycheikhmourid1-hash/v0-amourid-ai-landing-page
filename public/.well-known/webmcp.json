@@ -1,0 +1,33 @@
+{
+  "name": "AICore Digital LLC",
+  "url": "https://aicoredigital.com",
+  "api": "document.modelContext.registerTool",
+  "fallbackApi": "navigator.modelContext.registerTool",
+  "tools": [
+    {
+      "name": "get_services",
+      "description": "List AICore Digital desks and the pages that describe them.",
+      "readOnly": true
+    },
+    {
+      "name": "get_pricing",
+      "description": "Return listed prices and the exact Stripe payment links.",
+      "readOnly": true
+    },
+    {
+      "name": "build_mission",
+      "description": "Draft an illustrative supervised mission from an organization, a problem, and a language.",
+      "input": ["org", "problem", "language"]
+    },
+    {
+      "name": "request_briefing",
+      "description": "Send a briefing request through the existing contact form.",
+      "input": ["name", "email", "org", "message"]
+    },
+    {
+      "name": "subscribe_sahel_digest",
+      "description": "Subscribe an email to the free Sahel Intelligence digest.",
+      "input": ["email"]
+    }
+  ]
+}

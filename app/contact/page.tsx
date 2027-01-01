@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { SmartContact } from "@/components/smart-contact"
 
 export const metadata: Metadata = {
-  title: "Contact | AICore Digital",
+  title: "Contact",
   description:
     "A human reads every request. Tell AICore Digital what you need. We reply as soon as we can.",
 }

@@ -6,6 +6,11 @@ export const metadata: Metadata = {
     "AI-monitored weekly market intelligence covering Mauritania, Senegal, Mali, Guinea, and Côte d'Ivoire for foreign private companies in mining, energy, construction, telecom, and agri-food.",
   alternates: {
     canonical: "https://aicoredigital.com/sahel-intelligence",
+    languages: {
+      en: "https://aicoredigital.com/sahel-intelligence?lang=en",
+      fr: "https://aicoredigital.com/sahel-intelligence?lang=fr",
+      ar: "https://aicoredigital.com/sahel-intelligence?lang=ar",
+    },
   },
   openGraph: {
     title: "Sahel Intelligence — West Africa moves fast. Know first.",

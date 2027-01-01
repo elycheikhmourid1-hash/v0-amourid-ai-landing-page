@@ -6,6 +6,11 @@ export const metadata: Metadata = {
     "Fixed-price market-entry research briefs on Mauritania for foreign private companies: market size, named private buyers and importers, regulation, and risks. Private-sector research only.",
   alternates: {
     canonical: "https://aicoredigital.com/mauritania-briefs",
+    languages: {
+      en: "https://aicoredigital.com/mauritania-briefs?lang=en",
+      fr: "https://aicoredigital.com/mauritania-briefs?lang=fr",
+      ar: "https://aicoredigital.com/mauritania-briefs?lang=ar",
+    },
   },
   openGraph: {
     title: "Mauritania Market-Entry Briefs | AICore Digital LLC",

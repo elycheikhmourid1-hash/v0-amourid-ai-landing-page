@@ -7,6 +7,7 @@ import { StatStrip } from "@/components/mauritania-briefs/stat-strip"
 import { MauritaniaMap } from "@/components/mauritania-briefs/mauritania-map"
 import { BriefConfigurator } from "@/components/mauritania-briefs/brief-configurator"
 import { SampleStack } from "@/components/mauritania-briefs/sample-stack"
+import { FounderEmblem } from "@/components/founder-emblem"
 import {
   Check,
   Lock,
@@ -99,9 +100,23 @@ const steps = [
   },
 ]
 
+const briefsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Mauritania Market-Entry Briefs",
+  description: "Fixed-price private-sector research briefs on Mauritania.",
+  brand: { "@type": "Organization", name: "AICore Digital LLC" },
+  offers: [
+    { "@type": "Offer", name: "Snapshot", price: "500", priceCurrency: "USD", url: "https://buy.stripe.com/cNieV65Ft2kcbzL0fU5AQ03" },
+    { "@type": "Offer", name: "Standard", price: "1500", priceCurrency: "USD", url: "https://buy.stripe.com/8x2bIUgk79MEcDP6Ei5AQ04" },
+    { "@type": "Offer", name: "Premium", price: "2500", priceCurrency: "USD", url: "https://buy.stripe.com/8x2dR24BpbUM47j4wa5AQ05" },
+  ],
+}
+
 export default function MauritaniaBriefsPage() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#05060f] text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(briefsJsonLd) }} />
       {/* Subtle film-grain texture */}
       <div
         aria-hidden="true"
@@ -114,7 +129,7 @@ export default function MauritaniaBriefsPage() {
       <Navbar />
 
       {/* ================= CINEMATIC HERO ================= */}
-      <section className="relative z-10 overflow-hidden px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <section className="relative z-10 overflow-hidden px-6 pt-8 pb-16 sm:pt-10 sm:pb-20">
         {/* Animated mesh / aurora backdrop */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-[560px] w-[960px] -translate-x-1/2 rounded-full bg-gradient-to-r from-fuchsia-600/25 via-purple-600/20 to-cyan-500/25 blur-[130px] motion-reduce:animate-none animate-pulse" />
@@ -344,18 +359,7 @@ export default function MauritaniaBriefsPage() {
           <Reveal>
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.015] p-7 backdrop-blur-xl sm:p-10">
               <div className="grid gap-8 md:grid-cols-[240px_1fr] md:items-center">
-                {/* Unaltered real portrait */}
-                <div className="mx-auto w-52 overflow-hidden rounded-2xl border border-[#e2c77a]/50 bg-[#0b0e1d] shadow-2xl shadow-black/60 md:mx-0 md:w-60">
-                  <img
-                    src="/mauritania-briefs/assets/ely-portrait.jpg"
-                    alt="Ely Cheikh Mourid — Founder, AICore Digital LLC"
-                    width={560}
-                    height={700}
-                    loading="lazy"
-                    decoding="async"
-                    className="block aspect-[4/5] w-full object-cover object-top"
-                  />
-                </div>
+                <FounderEmblem />
 
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e2c77a]">
@@ -369,8 +373,7 @@ export default function MauritaniaBriefsPage() {
                     <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
                       <ShieldCheck className="h-5 w-5 text-[#e2c77a]" />
                       <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
-                        Mauritanian. Former Mauritanian army information-systems &amp; telecom
-                        officer (2017 – March 2023), trained at COMSIC, Rennes, France.
+                        Founder and CEO, AICore Digital LLC, Virginia.
                       </p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
