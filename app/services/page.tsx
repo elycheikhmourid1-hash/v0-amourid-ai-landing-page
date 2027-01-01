@@ -5,9 +5,9 @@ import { motion } from "motion/react"
 import { ArrowLeft, Workflow, Bot, Users, Server, CheckCircle2, Sparkles } from "lucide-react"
 import { SiN8N, SiOpenai, SiZapier, SiSlack, SiGmail, SiHubspot, SiVercel } from "react-icons/si"
 import { Button } from "@/components/ui/button"
-import { LogoMark } from "@/components/logo"
 import { LeadFormDialog } from "@/components/lead-form-dialog"
-import { LanguageSwitcher } from "@/components/language-switcher"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 import { useTranslation } from "@/lib/i18n"
 
 const container = {
@@ -87,33 +87,8 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <LogoMark box={40} />
-            <div className="flex flex-col leading-none">
-              <span className="text-lg font-bold tracking-tighter text-foreground font-mono uppercase">
-                AICore <span className="gradient-text-purple text-[0.95em]">Digital</span>
-              </span>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <Link
-              href="/"
-              className="hidden sm:flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              {t("services.backToHome")}
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="pt-32 pb-24 px-6">
+      <Navbar />
+      <main className="px-5 pb-20 pt-28">
         <div className="mx-auto max-w-6xl">
           {/* Hero Section */}
           <motion.div
@@ -133,21 +108,12 @@ export default function ServicesPage() {
               {t("services.badge")}
             </motion.div>
 
-            <motion.h1
-              variants={item}
-              className="text-4xl md:text-6xl font-black tracking-tighter mb-6 uppercase"
-            >
-              <span className="shimmer">{t("services.title")}</span>{" "}
-              <span className="text-primary drop-shadow-[0_0_25px_rgba(168,85,247,0.5)]">
-                {t("services.titleHighlight")}
-              </span>
+            <motion.h1 variants={item} className="display-title mb-4 text-4xl md:text-5xl">
+              Services
             </motion.h1>
 
-            <motion.p
-              variants={item}
-              className="mx-auto max-w-[800px] text-lg md:text-xl text-muted-foreground font-medium text-pretty"
-            >
-              {t("services.subtitle")}
+            <motion.p variants={item} className="mx-auto max-w-xl text-base leading-relaxed text-muted-foreground">
+              Supervised workflows. A person approves every send.
             </motion.p>
           </motion.div>
 
@@ -250,20 +216,7 @@ export default function ServicesPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-secondary/50 px-6 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="flex items-center gap-2">
-            <LogoMark box={24} />
-            <span className="text-sm font-bold tracking-tight text-foreground font-mono uppercase">
-              AICORE DIGITAL
-            </span>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {t("brand.founderCeo")}
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   )
 }

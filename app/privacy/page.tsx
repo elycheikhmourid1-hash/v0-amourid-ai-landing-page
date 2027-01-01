@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <main>
       <Navbar />
-      <article className="mx-auto max-w-3xl px-6 py-28">
+      <article className="mx-auto max-w-3xl px-5 pb-16 pt-28">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">Legal</p>
         <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
         <p className="mt-2 text-sm text-muted-foreground">Last updated: September 19, 2026</p>

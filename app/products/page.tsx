@@ -110,15 +110,13 @@ export default function ProductsPage() {
   return (
     <main>
       <Navbar />
-      <section className="px-6 pb-24 pt-32">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-12 max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">Products</p>
-            <h1 className="text-pretty font-mono text-4xl font-bold tracking-tight text-foreground sm:text-5xl shimmer">
-              Software products
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              AICore Digital is a software product company. Each product below is a tool an operator can open, review, and decide on.
+      <section className="px-5 pb-20 pt-28">
+        <div className="site-shell">
+          <div className="mb-10 max-w-2xl">
+            <p className="eyebrow">Products</p>
+            <h1 className="display-title mt-3 text-4xl">Tools a person reviews.</h1>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Each product flags and drafts. A human decides.
             </p>
           </div>
 
