@@ -485,12 +485,12 @@ html[dir="rtl"] .no-flip {
 }
 
 .section-pad {
-  padding-block: 5.5rem;
+  padding-block: 4.5rem;
 }
 
 @media (min-width: 768px) {
   .section-pad {
-    padding-block: 7.5rem;
+    padding-block: 6rem;
   }
 }
 
@@ -504,9 +504,9 @@ html[dir="rtl"] .no-flip {
 
 .display-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 

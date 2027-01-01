@@ -13,8 +13,8 @@ import {
   Radio,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { LogoMark } from "@/components/logo"
-import { LanguageSwitcher } from "@/components/language-switcher"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 
 const container = {
   hidden: { opacity: 0 },
@@ -28,18 +28,8 @@ const item = {
 export default function FounderPage() {
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <Link href="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" />
-            <LogoMark box={28} />
-            <span className="font-mono text-xs font-bold uppercase tracking-wider">AICore Digital LLC</span>
-          </Link>
-          <LanguageSwitcher />
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-6 py-16">
+      <Navbar />
+      <main className="mx-auto max-w-3xl px-5 pb-16 pt-28">
         <motion.div variants={container} initial="hidden" animate="show" className="space-y-14">
           <motion.section variants={item}>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Founder</p>
@@ -137,6 +127,7 @@ export default function FounderPage() {
           </motion.section>
         </motion.div>
       </main>
+      <Footer />
     </div>
   )
 }

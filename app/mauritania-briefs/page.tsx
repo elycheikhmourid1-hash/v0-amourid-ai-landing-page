@@ -114,7 +114,7 @@ export default function MauritaniaBriefsPage() {
       <Navbar />
 
       {/* ================= CINEMATIC HERO ================= */}
-      <section className="relative z-10 overflow-hidden px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
+      <section className="relative z-10 overflow-hidden px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
         {/* Animated mesh / aurora backdrop */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-[560px] w-[960px] -translate-x-1/2 rounded-full bg-gradient-to-r from-fuchsia-600/25 via-purple-600/20 to-cyan-500/25 blur-[130px] motion-reduce:animate-none animate-pulse" />
@@ -136,22 +136,15 @@ export default function MauritaniaBriefsPage() {
             Mauritania Market-Entry Briefs · Private Sector Only
           </div>
 
-          <h1 className="text-balance font-mono text-4xl font-black tracking-tight sm:text-6xl lg:text-[4.25rem] lg:leading-[1.06]">
+          <h1 className="display-title text-4xl sm:text-6xl">
             Mauritania is opening.{" "}
             <span className="bg-gradient-to-r from-fuchsia-400 via-[#e2c77a] to-cyan-300 bg-clip-text text-transparent">
-              Know who buys before you land.
+              Know who buys.
             </span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-3xl text-pretty text-lg leading-relaxed text-slate-300 sm:text-xl">
-            Fixed-price market-entry briefs for foreign private companies entering Mauritania and
-            the Sahel: market size, named private buyers and importers, local-content regulation,
-            and entry risks—delivered in days, not months.
-          </p>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base" lang="fr">
-            Notes d&apos;entrée sur le marché mauritanien pour les entreprises privées étrangères :
-            acheteurs, réglementation et risques, à prix fixe.
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300">
+            Fixed-price briefs on buyers, rules, and entry risks.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">

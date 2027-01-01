@@ -12,7 +12,6 @@ import {
   Building2,
   Compass,
   CheckCircle2,
-  Globe,
   ExternalLink,
 } from "lucide-react"
 
@@ -21,9 +20,8 @@ type Lang = "en" | "ar"
 const content = {
   en: {
     eyebrow: "Executive Advisory Desk · Private Sector Only",
-    title: "Mauritania & West Africa Industrial & Corridor Readiness Briefings",
-    subtitle:
-      "Decision-grade, pre-execution readiness briefings for Gulf, MENA, European, and international companies evaluating energy, mining, port logistics, telecom/SCADA, and industrial supply-chain opportunities in Mauritania and adjacent West African corridors.",
+    title: "Readiness briefings for West Africa.",
+    subtitle: "Fixed-scope notes for companies evaluating energy, mining, ports, and telecom.",
     ctaEmail: "Request a 1-Page Scope Brief",
     ctaDownloadEn: "Capability Brief (EN PDF)",
     ctaDownloadAr: "ملف القدرات (AR PDF)",
@@ -93,9 +91,8 @@ const content = {
   },
   ar: {
     eyebrow: "مكتب الاستشارات التنفيذية · القطاع الخاص حصراً",
-    title: "مذكرات جاهزية السوق والممرّات الصناعية في موريتانيا وغرب أفريقيا",
-    subtitle:
-      "مذكرات جاهزية تنفيذية دقيقة لما قبل التعاقد لصالح الشركات الخليجية والعربية والدولية الخاصة التي تقيّم فرص الطاقة المعيارية والمولدات، التعدين، الموانئ واللوجستيات، الاتصالات وأنظمة التحكم الصناعي (SCADA)، وسلاسل الإمداد الخاصة في موريتانيا ومحيطها في غرب أفريقيا.",
+    title: "مذكرات جاهزية لغرب أفريقيا.",
+    subtitle: "ملاحظات بنطاق ثابت للشركات التي تقيّم الطاقة والتعدين والموانئ والاتصالات.",
     ctaEmail: "اطلب مذكرة نطاق من صفحة واحدة",
     ctaDownloadAr: "تحميل ملف القدرات (عربي PDF)",
     ctaDownloadEn: "Capability Brief (EN PDF)",
@@ -175,11 +172,8 @@ export default function BriefingsPage() {
       <Navbar />
 
       <div dir={isRtl ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-6 pt-28 pb-20">
-        <div className="mb-8 flex items-center justify-between gap-4 border-b border-border/60 pb-5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            <Globe className="h-4 w-4 text-primary" />
-            <span>{t.eyebrow}</span>
-          </div>
+        <div className="mb-8 flex flex-col gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="eyebrow">{t.eyebrow}</p>
           <div className="inline-flex rounded-full border border-border bg-secondary/60 p-1">
             <button
               type="button"
@@ -209,10 +203,10 @@ export default function BriefingsPage() {
         </div>
 
         <section className="space-y-6">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl leading-tight">
+          <h1 className="display-title max-w-2xl text-4xl md:text-5xl">
             {t.title}
           </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
             {t.subtitle}
           </p>
 

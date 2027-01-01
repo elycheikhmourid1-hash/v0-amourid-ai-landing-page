@@ -1,11 +1,11 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import Link from "next/link"
-import { ArrowLeft, AlertTriangle, CheckCircle2 } from "lucide-react"
-import { LogoMark } from "@/components/logo"
+import { AlertTriangle, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RelevanceBridge } from "@/components/relevance-bridge"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
 
 type Flag = { code: string; severity: string; detail: string }
 type CaseRow = {
@@ -183,25 +183,15 @@ export default function DeskPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" />
-            <LogoMark box={28} />
-            <span className="font-mono text-xs font-bold uppercase">AICore Digital LLC</span>
-          </Link>
-          <span className="text-xs text-muted-foreground">Instruction Desk · {source}</span>
-        </div>
-      </header>
+      <Navbar />
 
-      <main className="mx-auto max-w-5xl px-6 py-12 space-y-8">
+      <main className="site-shell space-y-8 pb-20 pt-28">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Product</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight">Instruction Desk</h1>
+            <p className="eyebrow">Product · {source}</p>
+            <h1 className="display-title mt-3 text-4xl">Instruction Desk</h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Flags missing clauses, impossible dates, and statistical price outliers on records the client supplies.
-              No ministry is queried. A person records the decision. AICore Digital LLC is processor only.
+              Flags missing clauses, impossible dates, and price outliers. A person records the decision.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -303,6 +293,7 @@ export default function DeskPage() {
           ))}
         </div>
       </main>
+      <Footer />
     </div>
   )
 }

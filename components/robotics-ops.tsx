@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, MessageCircle } from "lucide-react"
-import { LogoMark } from "@/components/logo"
-import { LanguageSwitcher } from "@/components/language-switcher"
 import { Reveal } from "@/components/reveal"
 import { FleetMap } from "@/components/alive/fleet-map"
 import { TypingAudit } from "@/components/alive/approval-console"
 import { NetworkField } from "@/components/alive/network-field"
 import { Footer } from "@/components/footer"
+import { Navbar } from "@/components/navbar"
 import { useLanguage, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -165,15 +163,6 @@ export function RoboticsActions({ align = "start" }: { align?: "start" | "center
       <a href={ROBOTICS_2D_URL} target="_blank" rel="noopener" className="btn-ghost">
         {text.open2d}
       </a>
-      <a
-        href={ROBOTICS_WHATSAPP_URL}
-        target="_blank"
-        rel="noopener"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-      >
-        <MessageCircle className="h-4 w-4" />
-        {text.whatsapp}
-      </a>
     </div>
   )
 }
@@ -251,21 +240,7 @@ export function RoboticsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-xl">
-        <div className="site-shell flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <LogoMark box={36} />
-            <span className="font-display text-sm font-bold">AICore Digital</span>
-          </Link>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <Link href="/" aria-label={text.back} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">{text.back}</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       <main id="content" className="relative overflow-hidden pb-24 pt-24">
         <NetworkField />
@@ -275,8 +250,10 @@ export function RoboticsPage() {
             <div className="mt-4 flex justify-center">
               <RoboticsBadge />
             </div>
-            <h1 className="display-title mt-5 text-4xl md:text-6xl">{text.title}</h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{text.description}</p>
+            <h1 className="display-title mt-5 text-4xl md:text-5xl">Robotics Ops</h1>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+              The robot proposes. A human approves. Every action is logged.
+            </p>
             <p className="mt-4 text-sm font-medium text-amber-200">{text.honest}</p>
             <div className="mt-8 flex justify-center">
               <RoboticsActions align="center" />
