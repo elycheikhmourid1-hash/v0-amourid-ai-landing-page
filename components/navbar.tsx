@@ -9,6 +9,7 @@ import { LogoMark } from "@/components/logo"
 import { LanguageSwitcher } from "@/components/language-switcher"
 
 const links = [
+  { label: "Sahel Intel", href: "/sahel-intelligence", route: true },
   { label: "Briefings", href: "/briefings", route: true },
   { label: "Founder", href: "/founder", route: true },
   { label: "Desk", href: "/desk", route: true },
