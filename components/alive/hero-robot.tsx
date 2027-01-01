@@ -36,6 +36,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
 export function HeroRobot() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const pointer = useRef({ x: 0, y: 0 })
+  const interact = useRef(0)
   const [ready, setReady] = useState(false)
   const [active, setActive] = useState(true)
   const [use3d, setUse3d] = useState(false)
@@ -81,7 +82,19 @@ export function HeroRobot() {
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_50%_28%,rgba(168,85,247,0.22),transparent_58%),#0b0912]"
+      role="button"
+      tabIndex={0}
+      onClick={() => {
+        interact.current += 1
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          interact.current += 1
+        }
+      }}
+      className="relative mx-auto block aspect-[3/4] w-full max-w-none cursor-pointer overflow-hidden rounded-[1.4rem] border border-white/10 bg-[radial-gradient(circle_at_50%_28%,rgba(168,85,247,0.22),transparent_58%),#0b0912] text-left lg:aspect-[4/5] lg:max-w-[440px] lg:rounded-[2rem]"
+      aria-label="AICore android. Tap to wave."
     >
       <div className={`absolute inset-0 transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}>
         <RobotPoster />
@@ -94,12 +107,11 @@ export function HeroRobot() {
               setReady(false)
             }}
           >
-            <HeroRobotScene pointer={pointer} active={active && canUseHeavyMotion()} />
+            <HeroRobotScene pointer={pointer} interact={interact} active={active && canUseHeavyMotion()} />
           </SceneBoundary>
           <ReadyProbe onReady={() => setReady(true)} />
         </div>
       ) : null}
-      <p className="sr-only">Animated AICore robot assistant. Original model built from geometric primitives.</p>
     </div>
   )
 }

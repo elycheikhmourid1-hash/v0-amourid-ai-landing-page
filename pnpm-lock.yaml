@@ -98,6 +98,9 @@ importers:
       '@react-three/fiber':
         specifier: ^9.8.2
         version: 9.8.2(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(three@0.188.0)
+      '@react-three/postprocessing':
+        specifier: ^3.2.4
+        version: 3.2.4(@react-three/fiber@9.8.2(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(three@0.188.0))(@types/three@0.188.0)(postprocessing@6.39.7(three@0.188.0))(react@19.2.4)(three@0.188.0)
       '@vercel/analytics':
         specifier: 1.6.1
         version: 1.6.1(next@16.1.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)
@@ -1178,6 +1181,14 @@ packages:
       react-native:
         optional: true
 
+  '@react-three/postprocessing@3.2.4':
+    resolution: {integrity: sha512-QHiykg/VxBMS1hb2pSTOlwjD/uc6ZyzEXlhhv7vjn0Hwj2oi8o4A9UQOpHQ67xiio6VrG7GWdBTHVrTWNgOXgA==}
+    peerDependencies:
+      '@react-three/fiber': '>=9.7.0'
+      postprocessing: ^6.36.0
+      react: ^19.0.0
+      three: '>= 0.156.0'
+
   '@selderee/plugin-htmlparser2@0.11.0':
     resolution: {integrity: sha512-P33hHGdldxGabLFjPPpaTxVolMrzrcegejx+0GxjrIb9Zv48D8yAIA/QTDR2dFl7Uz7urX8aX6+5bCZslr+gWQ==}
 
@@ -1770,6 +1781,12 @@ packages:
       react-dom:
         optional: true
 
+  n8ao@2.1.2:
+    resolution: {integrity: sha512-ooBRm3cg3NT7DCo4TzTwrx67n4bt6LRu0OSq8sc9tFDcSQ5yjGS4NaH4gxvRBAFuXtlOX5thIKpImbhsE6L8qQ==}
+    peerDependencies:
+      postprocessing: '>=6.30.0'
+      three: '>=0.137'
+
   nanoid@3.3.11:
     resolution: {integrity: sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
@@ -1882,6 +1899,11 @@ packages:
   postgres-interval@1.2.0:
     resolution: {integrity: sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==}
     engines: {node: '>=0.10.0'}
+
+  postprocessing@6.39.7:
+    resolution: {integrity: sha512-bQtbvAM9GJmsdb0NNrchHwy0lLDp+ovcT1dOFceLh53OsAet5Q0UOcVNruj5DSeSb9XXC8mtdrFdTK/ngu3dqQ==}
+    peerDependencies:
+      three: '>=0.168.0 <0.189.0'
 
   potpack@1.0.2:
     resolution: {integrity: sha512-choctRBIV9EMT9WGAZHn3V7t0Z2pMQyl0EZE6pFc/6ml3ssw7Dlf/oAOvFwjm1HVsqfQN8GfeFyJ+d8tRzqueQ==}
@@ -3167,6 +3189,17 @@ snapshots:
       - '@types/react'
       - immer
 
+  '@react-three/postprocessing@3.2.4(@react-three/fiber@9.8.2(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(three@0.188.0))(@types/three@0.188.0)(postprocessing@6.39.7(three@0.188.0))(react@19.2.4)(three@0.188.0)':
+    dependencies:
+      '@react-three/fiber': 9.8.2(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(three@0.188.0)
+      maath: 0.10.8(@types/three@0.188.0)(three@0.188.0)
+      n8ao: 2.1.2(postprocessing@6.39.7(three@0.188.0))(three@0.188.0)
+      postprocessing: 6.39.7(three@0.188.0)
+      react: 19.2.4
+      three: 0.188.0
+    transitivePeerDependencies:
+      - '@types/three'
+
   '@selderee/plugin-htmlparser2@0.11.0':
     dependencies:
       domhandler: 5.0.3
@@ -3660,6 +3693,11 @@ snapshots:
       react: 19.2.4
       react-dom: 19.2.4(react@19.2.4)
 
+  n8ao@2.1.2(postprocessing@6.39.7(three@0.188.0))(three@0.188.0):
+    dependencies:
+      postprocessing: 6.39.7(three@0.188.0)
+      three: 0.188.0
+
   nanoid@3.3.11: {}
 
   next-themes@0.4.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
@@ -3764,6 +3802,10 @@ snapshots:
   postgres-interval@1.2.0:
     dependencies:
       xtend: 4.0.2
+
+  postprocessing@6.39.7(three@0.188.0):
+    dependencies:
+      three: 0.188.0
 
   potpack@1.0.2: {}
 
