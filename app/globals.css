@@ -5,9 +5,9 @@
 
 :root {
   /* Dark cosmic theme as default */
-  --background: oklch(0.08 0.02 280);
+  --background: oklch(0.14 0.025 280);
   --foreground: oklch(0.95 0.01 280);
-  --card: oklch(0.12 0.02 280);
+  --card: oklch(0.18 0.025 280);
   --card-foreground: oklch(0.95 0.01 280);
   --popover: oklch(0.12 0.02 280);
   --popover-foreground: oklch(0.95 0.01 280);
@@ -17,7 +17,7 @@
   --secondary: oklch(0.15 0.02 280);
   --secondary-foreground: oklch(0.95 0.01 280);
   --muted: oklch(0.18 0.02 280);
-  --muted-foreground: oklch(0.72 0.03 280);
+  --muted-foreground: oklch(0.82 0.02 280);
   /* Purple accent */
   --accent: oklch(0.60 0.25 300);
   --accent-foreground: oklch(0.98 0 0);
@@ -45,9 +45,9 @@
 }
 
 .dark {
-  --background: oklch(0.08 0.02 280);
+  --background: oklch(0.14 0.025 280);
   --foreground: oklch(0.95 0.01 280);
-  --card: oklch(0.12 0.02 280);
+  --card: oklch(0.18 0.025 280);
   --card-foreground: oklch(0.95 0.01 280);
   --popover: oklch(0.12 0.02 280);
   --popover-foreground: oklch(0.95 0.01 280);
@@ -56,7 +56,7 @@
   --secondary: oklch(0.15 0.02 280);
   --secondary-foreground: oklch(0.95 0.01 280);
   --muted: oklch(0.18 0.02 280);
-  --muted-foreground: oklch(0.72 0.03 280);
+  --muted-foreground: oklch(0.82 0.02 280);
   --accent: oklch(0.60 0.25 300);
   --accent-foreground: oklch(0.98 0 0);
   --accent-secondary: oklch(0.70 0.15 200);
@@ -81,13 +81,13 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-inter), 'IBM Plex Sans', system-ui, sans-serif;
   --font-display: var(--font-syne), var(--font-space-grotesk), 'Space Grotesk', sans-serif;
   --font-mono: var(--font-space-grotesk), 'Space Grotesk', monospace;
   /* For user-generated content that may be Arabic/RTL (lead names, messages) */
   --font-i18n: var(--font-noto-arabic), var(--font-inter), 'Inter', system-ui, sans-serif;
   /* Premium Arabic font for localized UI */
-  --font-arabic: var(--font-tajawal), 'Tajawal', var(--font-noto-arabic), system-ui, sans-serif;
+  --font-arabic: var(--font-kufi), 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -650,4 +650,91 @@ html[dir="rtl"] .no-flip {
 html[dir="rtl"] .display-title {
   letter-spacing: 0;
   line-height: 1.2;
+}
+
+.announce-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: white;
+  background: linear-gradient(90deg, #6d28d9, #0e7490);
+}
+
+.ambient-light {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.god-ray {
+  position: absolute;
+  width: 42vw;
+  height: 140vh;
+  top: -20vh;
+  filter: blur(28px);
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+
+.god-ray-a {
+  left: 8%;
+  background: linear-gradient(180deg, rgba(232, 121, 249, 0.55), transparent 70%);
+  transform: rotate(18deg);
+}
+
+.god-ray-b {
+  right: 4%;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.45), transparent 72%);
+  transform: rotate(-16deg);
+}
+
+html[data-light="offer"] .god-ray-a { opacity: 0.4; }
+html[data-light="robotics"] .god-ray-b { opacity: 0.42; }
+html[data-light="globe"] .god-ray-a { opacity: 0.22; }
+
+.spotlight-card {
+  position: relative;
+  transition: transform 0.2s ease;
+  background-image: radial-gradient(180px circle at var(--sx, 50%) var(--sy, 0%), rgba(255,255,255,0.12), transparent 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .god-ray { opacity: 0.12; }
+  .spotlight-card { transform: none !important; }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-rise {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0.35; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-rise { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
+
+@media print {
+  header, footer, .announce-bar, .no-print, button { display: none !important; }
+  .mission-print { display: block; }
 }

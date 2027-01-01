@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { insertLead } from "@/lib/db"
+import { clientIp, rateLimited } from "@/lib/rate-limit"
 
-const TO_EMAIL = "elycheikhmourid1@gmail.com"
+const TO_EMAIL = "elycheikh@aicoredigital.com"
 
 // Lazily create the client at request time so a missing key never crashes the
 // production build (page-data collection) — it only affects email at runtime.
@@ -14,6 +15,9 @@ function getResend(): Resend | null {
 
 export async function POST(request: Request) {
   try {
+    if (rateLimited(`contact:${clientIp(request)}`, 6, 10 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests." }, { status: 429 })
+    }
     const body = await request.json()
     const {
       firstName,

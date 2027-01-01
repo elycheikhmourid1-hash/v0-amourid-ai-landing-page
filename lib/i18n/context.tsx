@@ -22,9 +22,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Load saved locale from localStorage on mount
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = params.get("lang") as Locale | null
     const saved = localStorage.getItem(STORAGE_KEY) as Locale | null
-    if (saved && ["en", "ar", "fr"].includes(saved)) {
-      setLocaleState(saved)
+    const next = fromUrl && ["en", "ar", "fr"].includes(fromUrl) ? fromUrl : saved
+    if (next && ["en", "ar", "fr"].includes(next)) {
+      setLocaleState(next)
     }
     setMounted(true)
   }, [])
@@ -40,6 +43,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback((newLocale: Locale) => {
     setLocaleState(newLocale)
     localStorage.setItem(STORAGE_KEY, newLocale)
+    document.cookie = `aicore-locale=${newLocale}; path=/; max-age=31536000; samesite=lax`
+    const url = new URL(window.location.href)
+    url.searchParams.set("lang", newLocale)
+    window.history.replaceState({}, "", url)
   }, [])
 
   const t = useCallback(

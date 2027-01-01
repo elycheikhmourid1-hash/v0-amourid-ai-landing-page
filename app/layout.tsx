@@ -1,12 +1,22 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk, Syne, Noto_Sans_Arabic, Tajawal } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Space_Grotesk, Syne } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { LanguageProvider } from '@/lib/i18n'
+import { SiteWidgets } from '@/components/site-widgets'
+import { ViewTransitions } from '@/components/view-transitions'
 import './globals.css'
 
-const inter = Inter({
+const plex = IBM_Plex_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+})
+
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-kufi',
 })
 
 const spaceGrotesk = Space_Grotesk({
@@ -19,16 +29,6 @@ const syne = Syne({
   variable: '--font-syne',
 })
 
-const notoArabic = Noto_Sans_Arabic({
-  subsets: ['arabic'],
-  variable: '--font-noto-arabic',
-})
-
-const tajawal = Tajawal({
-  subsets: ['arabic'],
-  weight: ['400', '500', '700', '800'],
-  variable: '--font-tajawal',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aicoredigital.com'),
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: '%s | AICore Digital',
   },
   description:
-    'AICore Digital LLC is a Richmond, Virginia company founded by Ely Cheikh Mourid. Supervised automation, case desks, and audit logs with a human in the loop. Arabic, French, and English.',
+    'AICore Digital LLC is a Virginia company founded by Ely Cheikh Mourid. AI that assists. Humans that decide. Arabic, French, and English.',
   keywords: [
     'AI automation Richmond',
     'supervised automation',
@@ -49,7 +49,14 @@ export const metadata: Metadata = {
   authors: [{ name: 'Ely Cheikh Mourid', url: 'https://aicoredigital.com' }],
   creator: 'Ely Cheikh Mourid',
   publisher: 'AICore Digital LLC',
-  alternates: { canonical: 'https://aicoredigital.com' },
+  alternates: {
+    canonical: 'https://aicoredigital.com',
+    languages: {
+      en: 'https://aicoredigital.com/?lang=en',
+      fr: 'https://aicoredigital.com/?lang=fr',
+      ar: 'https://aicoredigital.com/?lang=ar',
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -104,16 +111,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${syne.variable} ${notoArabic.variable} ${tajawal.variable}`}>
+    <html lang="en" className={`${plex.variable} ${plexArabic.variable} ${spaceGrotesk.variable} ${syne.variable}`}>
       <body className="font-sans antialiased">
         <a className="skip-link" href="#content">
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <LanguageProvider>
-          <div id="content">{children}</div>
+          <div id="content" className="pb-24">{children}</div>
+          <ViewTransitions />
+          <SiteWidgets />
         </LanguageProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

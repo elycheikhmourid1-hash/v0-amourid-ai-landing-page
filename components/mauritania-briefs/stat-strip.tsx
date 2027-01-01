@@ -53,7 +53,7 @@ function AnimatedNumber({ item }: { item: StatItem }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: "-40px" })
   const reduced = useReducedMotion()
-  const [val, setVal] = useState(reduced ? item.target : 0)
+  const [val, setVal] = useState(item.target)
 
   useEffect(() => {
     if (!inView) return
@@ -61,6 +61,7 @@ function AnimatedNumber({ item }: { item: StatItem }) {
       setVal(item.target)
       return
     }
+    setVal(0)
     const duration = 1200
     const start = performance.now()
     let raf = 0

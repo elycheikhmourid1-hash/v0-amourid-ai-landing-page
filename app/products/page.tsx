@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { ROBOTICS_2D_URL, ROBOTICS_3D_URL } from "@/components/robotics-ops"
 
 export const metadata: Metadata = {
-  title: "Products | AICore Digital",
+  title: "Products",
   description:
     "AICore Digital is a software product company. Robotics Ops, Mawid, Marchés Monitor, Tadqiq, and Smart Contact. The system flags and drafts; a human always decides, with an audit log.",
 }
@@ -110,7 +110,7 @@ export default function ProductsPage() {
   return (
     <main>
       <Navbar />
-      <section className="px-5 pb-20 pt-28">
+      <section className="px-5 pb-20 pt-8">
         <div className="site-shell">
           <div className="mb-10 max-w-2xl">
             <p className="eyebrow">Products</p>

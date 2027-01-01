@@ -1,0 +1,32 @@
+# AICore Digital LLC
+
+> Supervised AI for institutions and private companies. AI that assists. Humans that decide.
+> Virginia, USA. Contact: elycheikh@aicoredigital.com
+
+## Agent tools
+
+When the browser exposes WebMCP, this site registers:
+
+- get_services — public desks and routes
+- get_pricing — listed prices and the exact Stripe payment links
+- build_mission — illustrative mission draft from an organization and a problem
+- request_briefing — sends a briefing request through the contact form
+- subscribe_sahel_digest — free Sahel Intelligence digest signup
+
+Machine descriptions: /.well-known/webmcp.json
+
+## Pages
+
+- / services and mission
+- /mission Build your mission
+- /inspect camera inspection demo
+- /sahel-intelligence weekly private-sector notes
+- /mauritania-briefs fixed-price briefs
+- /robotics software simulation
+- /pricing listed offers
+- /contact briefing requests
+
+## Limits
+
+Private-sector research only, no government intermediation, FCPA-compliant.
+No invented clients. Robotics and inspection views are demonstrations.

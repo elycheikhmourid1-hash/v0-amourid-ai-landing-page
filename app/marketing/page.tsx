@@ -51,7 +51,7 @@ export default function MarketingPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pb-20 pt-28">
+      <main className="pb-20 pt-8">
         <div className="site-shell">
           <p className="eyebrow">{text.badge}</p>
           <h1 className="display-title mt-3 max-w-2xl text-4xl md:text-5xl">{text.title}</h1>

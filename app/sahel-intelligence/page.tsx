@@ -6,6 +6,7 @@ import { TiltCard } from "@/components/tilt-card"
 import { IntelFeed } from "@/components/sahel-intelligence/intel-feed"
 import { CoverageMap } from "@/components/sahel-intelligence/coverage-map"
 import { DigestForm } from "@/components/sahel-intelligence/digest-form"
+import { FounderEmblem } from "@/components/founder-emblem"
 import {
   ArrowRight,
   BadgeCheck,
@@ -77,9 +78,22 @@ const FAQS = [
   },
 ]
 
+const sahelJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Sahel Intelligence",
+  description: "Weekly private-sector market notes for West Africa.",
+  brand: { "@type": "Organization", name: "AICore Digital LLC" },
+  offers: [
+    { "@type": "Offer", name: "Sahel Team", price: "299", priceCurrency: "USD", url: "https://buy.stripe.com/14A4gs2th3og5bn4wa5AQ06" },
+    { "@type": "Offer", name: "Sahel Enterprise", price: "1500", priceCurrency: "USD", url: "https://buy.stripe.com/3cIdR26Jxgb20V79Qu5AQ07" },
+  ],
+}
+
 export default function SahelIntelligencePage() {
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#05060f] text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sahelJsonLd) }} />
       {/* Subtle grain texture */}
       <div
         aria-hidden="true"
@@ -92,7 +106,7 @@ export default function SahelIntelligencePage() {
       <Navbar />
 
       {/* ================= CINEMATIC HERO ================= */}
-      <section className="relative z-10 overflow-hidden px-6 pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <section className="relative z-10 overflow-hidden px-6 pt-8 pb-16 sm:pt-10 sm:pb-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-[560px] w-[980px] -translate-x-1/2 rounded-full bg-gradient-to-r from-fuchsia-600/25 via-purple-600/20 to-cyan-500/25 blur-[130px] motion-reduce:animate-none animate-pulse" />
           <div className="absolute right-[10%] top-[24%] h-[320px] w-[400px] rounded-full bg-[#e2c77a]/15 blur-[120px]" />
@@ -123,6 +137,9 @@ export default function SahelIntelligencePage() {
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300">
             Weekly notes on five West African markets. A person verifies every item.
           </p>
+          <div className="relative mx-auto mt-8 h-48 max-w-3xl overflow-hidden rounded-3xl md:h-64">
+            <img src="/images/sahel-intel.webp" alt="Network lights over West Africa" className="h-full w-full object-cover" />
+          </div>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
             <a
@@ -432,17 +449,7 @@ export default function SahelIntelligencePage() {
           <Reveal>
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.05] to-white/[0.015] p-7 backdrop-blur-xl sm:p-10">
               <div className="grid gap-8 md:grid-cols-[240px_1fr] md:items-center">
-                <div className="mx-auto w-52 overflow-hidden rounded-2xl border border-[#e2c77a]/50 bg-[#0b0e1d] shadow-2xl shadow-black/60 md:mx-0 md:w-60">
-                  <img
-                    src="/mauritania-briefs/assets/ely-portrait.jpg"
-                    alt="Ely Cheikh Mourid — Founder, AICore Digital LLC"
-                    width={560}
-                    height={700}
-                    loading="lazy"
-                    decoding="async"
-                    className="block aspect-[4/5] w-full object-cover object-top"
-                  />
-                </div>
+                <FounderEmblem />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e2c77a]">
                     Principal &amp; Publisher
@@ -454,8 +461,7 @@ export default function SahelIntelligencePage() {
                     <div className="rounded-2xl border border-white/10 bg-black/25 p-4">
                       <ShieldCheck className="h-5 w-5 text-[#e2c77a]" />
                       <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
-                        Mauritanian. Former Mauritanian army information-systems &amp; telecom
-                        officer (2017 – March 2023), trained at COMSIC, Rennes, France.
+                        Founder and CEO, AICore Digital LLC, Virginia.
                       </p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-black/25 p-4">

@@ -8,6 +8,7 @@ import { TypingAudit } from "@/components/alive/approval-console"
 import { NetworkField } from "@/components/alive/network-field"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
+import { LiveTerminal } from "@/components/live-terminal"
 import { useLanguage, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -242,7 +243,7 @@ export function RoboticsPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main id="content" className="relative overflow-hidden pb-24 pt-24">
+      <main id="content" className="relative overflow-hidden pb-24 pt-6">
         <NetworkField />
         <div className="site-shell relative z-10">
           <div className="mx-auto max-w-3xl pt-10 text-center">
@@ -258,6 +259,10 @@ export function RoboticsPage() {
             <div className="mt-8 flex justify-center">
               <RoboticsActions align="center" />
             </div>
+          </div>
+
+          <div className="relative mx-auto mt-10 h-48 max-w-4xl overflow-hidden rounded-3xl md:h-72">
+            <img src="/images/robot-telecom-desert.webp" alt="Robot at a remote telecom site" className="h-full w-full object-cover brightness-110" />
           </div>
 
           <div className="mt-12">
@@ -278,7 +283,11 @@ export function RoboticsPage() {
             </div>
           </section>
 
-          <section className="surface mt-16 rounded-3xl p-6 md:p-8">
+          <section className="mt-16">
+            <LiveTerminal title={text.consoleTitle} note={text.honest} />
+          </section>
+
+          <section className="surface mt-8 rounded-3xl p-6 md:p-8">
             <p className="eyebrow">{text.consoleTitle}</p>
             <div className="mt-4">
               <TypingAudit lines={text.auditLines} />

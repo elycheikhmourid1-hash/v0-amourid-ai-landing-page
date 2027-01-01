@@ -11,7 +11,7 @@ export default function SahelIssue1Page() {
     <main className="min-h-screen bg-[#05060f] text-foreground">
       <Navbar />
 
-      <div className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <div className="mx-auto max-w-5xl px-6 pt-8 pb-24">
         <Link
           href="/sahel-intelligence"
           className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-300 hover:underline"

@@ -47,13 +47,30 @@ export function SmartContact() {
     }
 
     setSending(true)
-    const saved = await saveLead(lead)
+    let saved = await saveLead(lead)
+    if (lead.contact.includes("@")) {
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            firstName: lead.name,
+            email: lead.contact,
+            message: lead.need,
+            source: "contact",
+          }),
+        })
+        saved = saved || response.ok
+      } catch {
+        // Mailto remains available on the result screen.
+      }
+    }
     setResult({ lead, saved })
     setSending(false)
   }
 
   return (
-    <section dir={dir} className="px-6 pb-24 pt-32">
+    <section dir={dir} className="px-6 pb-24 pt-8">
       <div className="mx-auto max-w-xl">
         <p className="mb-3 text-start text-sm font-semibold uppercase tracking-widest text-accent">
           {t("contact.smart.eyebrow")}

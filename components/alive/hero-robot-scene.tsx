@@ -309,9 +309,9 @@ export default function HeroRobotScene({
       style={{ width: "100%", height: "100%" }}
     >
       <color attach="background" args={["#0b0912"]} />
-      <hemisphereLight args={["#f5f3ff", "#1e1b4b", 0.55]} />
-      <ambientLight intensity={0.28} />
-      <directionalLight position={[2.2, 3.4, 2.6]} intensity={1.35} color="#ffffff" />
+      <hemisphereLight args={["#f5f3ff", "#1e1b4b", 0.85]} />
+      <ambientLight intensity={0.48} />
+      <directionalLight position={[2.2, 3.4, 2.6]} intensity={1.8} color="#ffffff" />
       <spotLight position={[-2.4, 1.6, 1.8]} intensity={18} color="#e879f9" angle={0.55} penumbra={0.7} distance={9} />
       <spotLight position={[2.5, 0.8, 1.4]} intensity={16} color="#22d3ee" angle={0.5} penumbra={0.8} distance={9} />
       <Environment resolution={64} frames={1}>

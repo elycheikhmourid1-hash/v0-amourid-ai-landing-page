@@ -185,7 +185,7 @@ export default function DeskPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="site-shell space-y-8 pb-20 pt-28">
+      <main className="site-shell space-y-8 pb-20 pt-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Product · {source}</p>
